@@ -315,18 +315,19 @@ body.opening .plate{animation:arrive 2.6s cubic-bezier(.3,.6,.1,1) backwards}
 @media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rel{position:relative;aspect-ratio:16/11;margin:30px auto 0;container-type:inline-size;background:var(--paperT,none) 0 0/360px,#2a2724;box-shadow:inset 0 0 120px #000,0 20px 50px #000;border:10px solid #1a1612;outline:1px solid #3a332b}
 .rel svg{position:absolute;inset:0;width:100%;height:100%}
-.rel line{stroke:#a33333;stroke-width:.35;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 2.4s .6s}
-.rel.in line{stroke-dashoffset:0}
+.rel path{fill:none;stroke:#b03636;stroke-linecap:round;stroke-dasharray:4000;stroke-dashoffset:4000;transition:stroke-dashoffset 3.2s .6s}
+.rel path.th{stroke:rgba(0,0,0,.45);filter:blur(1.5px);transform:translate(0,.25px)}
+.rel.in path{stroke-dashoffset:0}
 .pol{position:absolute;width:15%;transform:translate(-50%,-50%) rotate(var(--r));background:#ece8df;padding:.7cqw .7cqw 2.6cqw;box-shadow:0 1cqw 2cqw rgba(0,0,0,.7);text-decoration:none;color:#333;transition:transform .3s;z-index:2}
 .pol:hover{transform:translate(-50%,-50%) rotate(0) scale(1.08);z-index:5}
 .pol img{aspect-ratio:1/1.05;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.3)}
 .pol span{position:absolute;left:8%;bottom:.4cqw;font:clamp(10px,1.7cqw,17px) "IM Fell English",serif}
 .pol.you .q{aspect-ratio:1/1.05;background:#1d1b19;display:grid;place-items:center;color:#8b867e;font:4cqw "Rouge Script",cursive}
 .pol::before{content:"";position:absolute;top:-.6cqw;left:50%;width:1.6cqw;height:1.6cqw;margin-left:-.8cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0a0a0,#7a1d1d);box-shadow:0 .2cqw .4cqw #000;z-index:2}
-.rel line.mx{stroke:rgba(190,40,40,.45);filter:blur(3px)}
-.rel line.mn{stroke:#b23434;opacity:1}
-.rel line.st{stroke:#f0b5b5;stroke-dasharray:4 5}
-.rel.in line.st{stroke-dashoffset:0}
+.rel path.mx{stroke:rgba(190,40,40,.45);filter:blur(3px)}
+.rel path.mn{stroke:#b23434;opacity:1}
+.rel path.st{stroke:#f0b5b5;stroke-dasharray:4 5;stroke-dashoffset:0;opacity:0;transition:opacity .8s 2.6s}
+.rel.in path.st{opacity:1}
 .pol.hero{box-shadow:0 0 0 2px rgba(162,58,58,.55),0 1cqw 3cqw rgba(0,0,0,.8),0 0 4cqw rgba(160,40,40,.35)}
 .pol.you .q{background:radial-gradient(circle at 50% 40%,#2a2522,#141210 70%);box-shadow:inset 0 0 2cqw #000}
 .rl.main{display:grid;justify-items:center;gap:0;padding:.35em 1.1em .45em;background:var(--paperT,none) 0 0/200px,#efe9dd;transform:translate(-50%,-50%) rotate(-3deg);z-index:4;box-shadow:0 3px 10px rgba(0,0,0,.6);clip-path:polygon(8% 0,100% 0,100% 100%,8% 100%,0 50%)}
@@ -736,7 +737,7 @@ const RULES=[["I","이곳에 ‘학생’은 없다.<br>모두 ‘후보생’�
 const POS={lina:[13,26,4],ivo:[40,25,-3],ambrose:[67,25,2],vivian:[13,73,-2],you:[40,73,2],raff:[64,75,3],hal:[88,60,-4]};
 const POSM={lina:[22,11,3],vivian:[78,11,-2],ivo:[22,37.5,-3],you:[78,37.5,2],ambrose:[22,64,2],raff:[78,64,3],hal:[22,89,-3]};
 /* [a,b,label,mobile label pos,main] */
-const EDGES=[['ivo','you','',[50,44.5],1],['ivo','lina','남매',[22,24]],['vivian','lina','첫 여성 기수',[50,11]],['you','vivian','같은 기숙관',[78,24]],['ivo','ambrose','서로 비꼬는 사이',[22,51]],['ambrose','raff','절교한 옛 절친',[50,64]],['ambrose','hal','동지이자 라이벌',[22,77]]];
+const EDGES=[['ivo','you','',[63,52],1],['ivo','lina','남매',[22,24]],['vivian','lina','첫 여성 기수',[50,11]],['you','vivian','같은 기숙관',[78,24]],['ivo','ambrose','서로 비꼬는 사이',[22,51]],['ambrose','raff','절교한 옛 절친',[50,64]],['ambrose','hal','동지이자 라이벌',[22,77]]];
 const RTXT=[['이보와 당신','4층 옆방이자 당신의 적응 담당. 처음엔 Mademoiselle이라 부르며 거리를 둔다. 당신이 곤란할 때는 말없이 해결해 두고, 물으면 "지나가다가"라고만 한다.'],['이보와 리나','남매. 투닥거려도 서로 끔찍이 챙긴다. 이보는 동생에게 다가오는 남자를 단속하고, 리나는 오빠가 당신에게 치근대면 질색한다.'],['이보와 앰브로즈','같은 4층. 신흥 가문과 오래된 가문, 서로 비꼬는 사이.'],['앰브로즈와 래프','1년차 때 룸메이트이자 절친이었다. 지금은 서로 없는 사람 취급.'],['앰브로즈와 할','의회 전통파 동지. 할은 앰브로즈를 라이벌로 의식한다.'],['비비안','여성 기수의 맏언니. 리나와 당신을 동생처럼 챙긴다.'],['당신','이보의 옆방, 비비안과 같은 기숙관. 적응 담당은 이보.']];
 
 /* ---------- static renders ---------- */
@@ -747,11 +748,15 @@ $('#places').innerHTML=PL.map(p=>`<span>${p[0]}${p[1]?`<em>${p[1]}</em>`:''}</sp
 $('#people').innerHTML=PPL.map(p=>`<div><b>${p[0]}<small>${p[1]}</small></b>${p[2]}</div>`).join('');
 $('#tiles').innerHTML=P.map((p,i)=>`<a class="tile rv" href="#${p.k}" style="--r:${[-1.5,1,-.8,1.2,-1,1.4][i]}deg;--fx:${p.fx*100}%;transition-delay:${i*.08}s"><span class="no">No. ${p.no}</span><div class="xer"><img src="img/${p.k}.jpg" alt="${p.name}"></div><div class="nm">${p.short}</div><div class="ko">${p.name}</div><div class="meta">${p.house} House, ${p.year==='1st'?'1':'2'}년차<br>${p.major}${p.schol?' 장학생':''}</div></a>`).join('');
 const relMQ=matchMedia('(max-width:600px)');
-function renderRel(){const m=relMQ.matches,PO=m?POSM:POS;let svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none">',lab='';
- EDGES.forEach(([a,b,t,ml,main])=>{const A=PO[a],B=PO[b],L=m?ml:[(A[0]+B[0])/2,(A[1]+B[1])/2];
-  const ln=(c,w,ex='')=>`<line class="${c}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" vector-effect="non-scaling-stroke" style="stroke-width:${w}${ex}"/>`;
-  if(main){svg+=ln('mx',12)+ln('mn',4.5)+ln('st',1.5);lab+=`<span class="rl main" style="left:${L[0]}%;top:${L[1]}%"><span class="script">Next Door</span><small>옆방이자 적응 담당</small></span>`;}
-  else{svg+=ln('',2);lab+=`<span class="rl" style="left:${L[0]}%;top:${L[1]}%">${t}</span>`;}});
+function renderRel(){const m=relMQ.matches,PO=m?POSM:POS,asp=m?5/3:11/16;let svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none">',lab='';
+ EDGES.forEach(([a,b,t,ml,main])=>{const A=PO[a],B=PO[b];
+  /* thread sags a little under its own weight: control point pushed down, more for longer threads */
+  const dx=B[0]-A[0],dy=(B[1]-A[1])*asp,len=Math.hypot(dx,dy),sag=main?0:len*.07/asp;
+  const C=[(A[0]+B[0])/2,(A[1]+B[1])/2+sag],mid=[(A[0]+2*C[0]+B[0])/4,(A[1]+2*C[1]+B[1])/4],L=m?ml:mid;
+  const d=`M${A[0]} ${A[1]}Q${C[0]} ${C[1]} ${B[0]} ${B[1]}`;
+  const ln=(c,w,pl=1)=>`<path class="${c}" d="${d}" vector-effect="non-scaling-stroke" style="stroke-width:${w}"/>`;
+  if(main){svg+=ln('mx',12)+ln('mn',4.5)+ln('st',1.5,0);lab+=`<span class="rl main" style="left:${L[0]}%;top:${L[1]}%"><span class="script">Next Door</span><small>옆방이자 적응 담당</small></span>`;}
+  else{svg+=ln('th',4)+ln('',2.2);lab+=`<span class="rl" style="left:${L[0]}%;top:${L[1]}%">${t}</span>`;}});
  $('#rel').innerHTML=svg+'</svg>'+Object.entries(PO).map(([k,v])=>{const p=P.find(q=>q.k===k);return p?`<a class="pol${k==='ivo'?' hero':''}" href="#${k}" style="left:${v[0]}%;top:${v[1]}%;--r:${v[2]}deg"><img src="img/${k}.jpg" alt="${p.name}" style="object-position:${p.fx*100}% 15%"><span>${p.short}</span></a>`:`<div class="pol you hero" style="left:${v[0]}%;top:${v[1]}%;--r:${v[2]}deg"><div class="q">You</div><span>당신</span></div>`;}).join('')+lab;}
 renderRel();relMQ.addEventListener('change',renderRel);
 $('#rlist2').innerHTML=RTXT.map(r=>`<li><b>${r[0]}</b><br>${r[1]}</li>`).join('');
