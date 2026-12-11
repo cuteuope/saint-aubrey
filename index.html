@@ -31,14 +31,15 @@ a{color:inherit}
 .fell{font-family:"IM Fell English",serif}
 .ko-d{font-family:"Diphylleia",serif}
 .glow{text-shadow:0 0 14px rgba(255,255,255,.35)}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.3;mix-blend-mode:overlay;background:var(--fine);animation:grain 1.2s steps(4) infinite}
-.film{position:fixed;inset:-50%;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.5;mix-blend-mode:soft-light;animation:grain 1.6s steps(5) infinite reverse}
-.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speck) 0 0/240px;mix-blend-mode:screen;opacity:.6;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.14;mix-blend-mode:overlay;background:var(--fine)}
+.film{position:fixed;inset:-50%;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.22;mix-blend-mode:soft-light}
+.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speck) 0 0/240px;mix-blend-mode:screen;opacity:.3;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 #gate::after,#curtain.shut::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--film,none) 0 0/280px;mix-blend-mode:soft-light;opacity:.55}
 #gate.open::after{opacity:0;transition:opacity .6s}
-.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--film,none) 0 0/260px;mix-blend-mode:soft-light;opacity:.75;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--film,none) 0 0/260px;mix-blend-mode:soft-light;opacity:.3;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .pz-scene .nb,.pz-band p{z-index:2}
-.dust{position:fixed;inset:0;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.5;mix-blend-mode:screen}
+.dust{position:fixed;inset:0;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.28;mix-blend-mode:screen}
+@media(max-width:700px){.film{display:none}.grain{inset:0}}
 @keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7))}
 
@@ -735,9 +736,9 @@ const PL=[['대식당','긴 원목 테이블과 촛대'],['도서관','스테인
 const PPL=[['Mr. Hargreaves','56','Ashford House 관리관이자 라틴어 강사. 건망증이 있고 식당 자리 배정권을 쥐고 있다.'],['Dr. Imelda Crane','60','원장. 여성 입소를 밀어붙였다. 기대만큼 압박도 크다.'],['Priya Shah','20','같은 기수 여성 후보생. 리나의 룸메이트이자 쪽지 친구, 정보통.'],['Capt. Rhys Vaughan','28','펜싱과 호위 교관. 말수가 적고 엄격하다.'],['Lucan Fairfax','22','기사학 수석, 펜싱부 주장. 리나의 라이벌.'],['Rupert Pembroke','21','반대파 후보생. 사물함과 게시판 장난의 주동자.'],['Wren Ashby','20','약학 조수. 의무실과 금서고 보조. 말수가 적다.'],['Silas Okafor','21','의무실 도우미. 밝고 수다스럽다.'],['Mrs. Doyle','60대','의무실과 세탁 담당. 모두의 엄마이자 소문의 중심.']];
 const RULES=[["I","이곳에 ‘학생’은 없다.<br>모두 ‘후보생’이라 부른다."],["II","통금은 밤 10시.<br>야간 점검 때 방에 없으면 벌점."],["III","공식 행사에는<br>반드시 베레모를 쓴다."],["IV","소리 내어 맺은 서약은 실제로 묶인다.<br>함부로 약속하지 말 것."],["V","종탑은 출입 금지.<br>이유는 묻지 않는다."],["VI","소문은 언제나<br>4층 끝 방에서 시작된다."]];
 const POS={lina:[13,26,4],ivo:[40,25,-3],ambrose:[67,25,2],vivian:[13,73,-2],you:[40,73,2],raff:[64,75,3],hal:[88,60,-4]};
-const POSM={lina:[22,11,3],vivian:[78,11,-2],ivo:[22,37.5,-3],you:[78,37.5,2],ambrose:[22,64,2],raff:[78,64,3],hal:[22,89,-3]};
+const POSM={lina:[22,11,3],vivian:[78,11,-2],ivo:[22,37.5,-3],you:[78,37.5,2],ambrose:[22,64,2],raff:[78,71,3],hal:[22,89,-3]};
 /* [a,b,label,mobile label pos,main] */
-const EDGES=[['ivo','you','',[63,52],1],['ivo','lina','남매',[22,24]],['vivian','lina','첫 여성 기수',[50,11]],['you','vivian','같은 기숙관',[78,24]],['ivo','ambrose','서로 비꼬는 사이',[22,51]],['ambrose','raff','절교한 옛 절친',[50,64]],['ambrose','hal','동지이자 라이벌',[22,77]]];
+const EDGES=[['ivo','you','',[64,52.5],1],['ivo','lina','남매',[22,24]],['vivian','lina','첫 여성 기수',[50,11]],['you','vivian','같은 기숙관',[78,24]],['ivo','ambrose','서로 비꼬는 사이',[22,51]],['ambrose','raff','절교한 옛 절친',[50,68.5]],['ambrose','hal','동지이자 라이벌',[22,77]]];
 const RTXT=[['이보와 당신','4층 옆방이자 당신의 적응 담당. 처음엔 Mademoiselle이라 부르며 거리를 둔다. 당신이 곤란할 때는 말없이 해결해 두고, 물으면 "지나가다가"라고만 한다.'],['이보와 리나','남매. 투닥거려도 서로 끔찍이 챙긴다. 이보는 동생에게 다가오는 남자를 단속하고, 리나는 오빠가 당신에게 치근대면 질색한다.'],['이보와 앰브로즈','같은 4층. 신흥 가문과 오래된 가문, 서로 비꼬는 사이.'],['앰브로즈와 래프','1년차 때 룸메이트이자 절친이었다. 지금은 서로 없는 사람 취급.'],['앰브로즈와 할','의회 전통파 동지. 할은 앰브로즈를 라이벌로 의식한다.'],['비비안','여성 기수의 맏언니. 리나와 당신을 동생처럼 챙긴다.'],['당신','이보의 옆방, 비비안과 같은 기숙관. 적응 담당은 이보.']];
 
 /* ---------- static renders ---------- */
