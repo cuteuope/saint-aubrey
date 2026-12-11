@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세인트 오브리 아카데미</title>
+<meta name="claude:search" content="요크셔 황야의 고딕 기숙 아카데미 세인트 오브리를 소개하는 흑백 세계관 사이트입니다. 철문이 열리며 배경 음악과 함께 들어가 짧은 프롤로그를 보고, 세계관 설명과 후보생 여섯 명의 프로필, 관계도를 따로 넘겨 봅니다. 사진과 이름, 학부를 고르면 학생증 모양 후보생 카드를 만들어 주는 카드 메이커가 있습니다. 다크 아카데미아, 빈티지 제록스와 낡은 종이 질감의 웹진 같은 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rouge+Script&family=IM+Fell+English:ital@0;1&family=Diphylleia&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600&family=Mrs+Saint+Delafield&family=Corinthia&family=Imperial+Script&family=Herr+Von+Muellerhoff&family=Babylonica&family=Ms+Madi&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 낮고 서늘한 입학 안내서, 비밀 학교 기록실의 목소리
+   IDEA: 검은 게시판에 테이프로 붙인 제록스 사본과 낡은 종이 기록, 문을 열 때마다 한 방씩 들어가는 학교
+   PICTURE: Figma 프롤로그 판화풍 그림판, 학생증 카드, 붉은 실 관계도, 기숙관 단면도
+   COLOUR and TYPE: 먹색 게시판, 누런 종이, 붉은 실 하나 / Rouge Script 제목, IM Fell English 영문, Diphylleia와 Noto Serif KR 한글
+   LAYOUT: 화면 네 개(프롤로그, 세계관, 후보생, 카드) + 후보생별 프로필, 이동할 때마다 문이 닫혔다 열림 */
+:root{color-scheme:dark;--bg:#0c0b0a;--ink:#ecebe7;--dim:#a9a7a1;--pi:#25221e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--board,none) 0 0/700px,radial-gradient(130% 80% at 50% 0,#1a1816,#0c0b0a 60%) fixed;background-color:var(--bg);color:var(--ink);font:17px/1.75 "Noto Serif KR",serif;overflow-x:clip;word-break:keep-all}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.script{font-family:"Rouge Script",cursive;font-weight:400;line-height:1.05}
+.fell{font-family:"IM Fell English",serif}
+.ko-d{font-family:"Diphylleia",serif}
+.glow{text-shadow:0 0 14px rgba(255,255,255,.35)}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.3;mix-blend-mode:overlay;background:var(--fine);animation:grain 1.2s steps(4) infinite}
+.film{position:fixed;inset:-50%;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.5;mix-blend-mode:soft-light;animation:grain 1.6s steps(5) infinite reverse}
+.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speck) 0 0/240px;mix-blend-mode:screen;opacity:.6;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+#gate::after,#curtain.shut::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--film,none) 0 0/280px;mix-blend-mode:soft-light;opacity:.55}
+#gate.open::after{opacity:0;transition:opacity .6s}
+.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--film,none) 0 0/260px;mix-blend-mode:soft-light;opacity:.75;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.pz-scene .nb,.pz-band p{z-index:2}
+.dust{position:fixed;inset:0;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.5;mix-blend-mode:screen}
+@keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7))}
+
+/* textures */
+.sheet{position:relative;background:var(--paperT,none) 0 0/360px,linear-gradient(170deg,#ece7dc,#ddd6c7);color:var(--pi);padding:clamp(28px,5vw,56px) clamp(22px,5vw,60px);box-shadow:0 22px 50px rgba(0,0,0,.6),inset 0 0 70px rgba(80,60,30,.28);
+ -webkit-mask:var(--tornT) top/260px 14px repeat-x,linear-gradient(#000,#000) center/100% calc(100% - 26px) no-repeat,var(--tornB) bottom/260px 14px repeat-x;mask:var(--tornT) top/260px 14px repeat-x,linear-gradient(#000,#000) center/100% calc(100% - 26px) no-repeat,var(--tornB) bottom/260px 14px repeat-x}
+.sheet::after{content:"";position:absolute;inset:0;background:var(--speckD) 0 0/300px;opacity:.55;mix-blend-mode:multiply;pointer-events:none}
+.tape::before{content:"";position:absolute;z-index:3;top:14px;left:50%;width:130px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(170,160,135,.45);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.xer{position:relative;overflow:hidden;background:#111}
+.xer::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--speck) 0 0/260px,radial-gradient(130% 100% at 50% 45%,transparent 50%,rgba(0,0,0,.6));mix-blend-mode:screen;opacity:.8}
+.xer::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speckD) 0 0/220px;mix-blend-mode:multiply;opacity:.7}
+
+/* gate and curtain */
+#gate{position:fixed;inset:0;z-index:100;perspective:1400px;display:grid;place-items:center;overflow:hidden}
+#gate .light{position:absolute;inset:0;background:radial-gradient(40% 60% at 50% 50%,rgba(255,250,235,.55),transparent 70%);opacity:0;transition:opacity 1.4s}
+.door{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 2.1s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;gap:3vh;padding:6vh 4vw;
+ background:var(--wood,none) 0 0/360px 900px,repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(0,0,0,.55) calc(25% - 1px) 25%),linear-gradient(180deg,#221f1b,#0d0c0b);box-shadow:inset 0 0 90px #000,inset 0 0 0 1px rgba(255,255,255,.04)}
+.door::before,.door::after{content:"";position:absolute;left:0;right:0;height:22px;background:radial-gradient(circle at 50% 50%,#9a978f 0 2.5px,#3a3834 3px,transparent 4px) 0 50%/34px 22px repeat-x,linear-gradient(#2a2825,#141311);box-shadow:0 2px 0 rgba(255,255,255,.06) inset,0 3px 8px rgba(0,0,0,.7);opacity:.9;pointer-events:none}
+.door::before{top:2.2%}.door::after{bottom:2.2%}
+.door.l{left:0;transform-origin:left center;border-right:1px solid #333}
+.door.r{right:0;transform-origin:right center;border-left:1px solid #333}
+.door i{flex:1;position:relative;z-index:1;border:1px solid rgba(236,235,231,.16);outline:1px solid rgba(236,235,231,.06);outline-offset:-10px;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 50%,rgba(0,0,0,.5));box-shadow:inset 3px 3px 0 rgba(255,255,255,.04),inset -4px -4px 10px rgba(0,0,0,.65),0 2px 0 rgba(255,255,255,.03)}
+.door i:first-child{border-radius:48% 48% 0 0/22% 22% 0 0;flex:1.4}
+.door b{position:absolute;top:66%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:3px solid #8b8a86;box-shadow:0 0 0 2px #000,inset 0 0 6px #000,0 6px 14px #000}
+.door.l b{right:5vw}.door.r b{left:5vw}
+.seal{position:relative;z-index:2;text-align:center;transition:opacity .6s,transform 1.8s}
+.seal .script{font-size:clamp(56px,11vw,120px)}
+.seal .fell{letter-spacing:.7em;font-size:clamp(13px,1.6vw,18px);margin:-2px 0 26px .7em}
+.seal .enter{margin:0 auto 16px}
+.enter{position:relative;width:250px;height:132px;border:0;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.35) 80%,transparent);color:var(--ink);cursor:pointer;display:grid;place-content:center;gap:2px;padding:0;transition:transform .4s}
+.enter svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.enter .pr{stroke-dasharray:0 2.5;stroke-linecap:round;transition:stroke-dashoffset 1.2s}
+.enter .script{font-size:52px;line-height:1;text-shadow:0 0 14px rgba(255,255,255,.4)}
+.enter small{font:13px "Noto Serif KR",serif;letter-spacing:.3em;color:#c9c6bf;padding-left:.3em}
+.enter:hover,.enter:focus-visible{outline:none;transform:scale(1.04)}
+.enter:hover .pr,.enter:focus-visible .pr{stroke-dashoffset:-10}
+.enter:hover .script,.enter:focus-visible .script{text-shadow:0 0 22px rgba(255,255,255,.7)}
+.btn{font:16px "IM Fell English","Noto Serif KR",serif;color:var(--ink);background:#111;border:1px solid rgba(236,235,231,.45);outline:1px solid rgba(236,235,231,.18);outline-offset:-5px;padding:12px 30px;min-height:46px;cursor:pointer;letter-spacing:.1em}
+.seal small{display:block;margin-top:14px;color:var(--dim);font:italic 15px "IM Fell English",serif}
+.seal .snd{display:block;margin-top:4px;color:#77746e;font-size:13px}
+#gate.open .door.l{transform:rotateY(-104deg)}
+#gate.open .door.r{transform:rotateY(104deg)}
+#gate .door b{top:84%}
+#gate.open .seal{opacity:0;transform:translateZ(500px)}
+#gate.open .light{opacity:1}
+#gate.gone{opacity:0;transition:opacity .9s;pointer-events:none}
+#curtain{position:fixed;inset:0;z-index:80;pointer-events:none;perspective:1400px;visibility:hidden}
+#curtain.ready{visibility:visible}
+#curtain .door{transition:transform .55s cubic-bezier(.6,0,.3,1)}
+#curtain .door.l{transform:rotateY(-95deg)}#curtain .door.r{transform:rotateY(95deg)}
+#curtain.shut{pointer-events:auto}
+#curtain.shut .door.l,#curtain.shut .door.r{transform:none}
+#curtain .crest{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(44px,8vw,84px);opacity:0;transition:opacity .3s}
+#curtain.shut .crest{opacity:1;transition-delay:.3s}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;padding:8px max(4vw,16px);background:linear-gradient(#000e,#0009);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translateY(-100%);transition:transform .6s;border-bottom:1px solid rgba(236,235,231,.08)}
+body.inside nav{transform:none}
+nav .brand{font:34px "Rouge Script",cursive;text-decoration:none;flex:none}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .links a{flex:none;color:var(--dim);text-decoration:none;font-size:15px;padding:10px 12px;min-height:44px;display:flex;align-items:center;border-bottom:1px solid transparent}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+nav .links a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.vinyl{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:55;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer;color:inherit;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s;pointer-events:none}
+body.inside .vinyl{opacity:1;transform:none;pointer-events:auto}
+.vinyl .rec{position:relative;width:62px;height:62px;flex:none;z-index:2}
+.disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0d0d0d 0 1.5px,#1d1d1d 1.5px 3px);box-shadow:0 8px 20px rgba(0,0,0,.8),inset 0 0 0 1px #3a3a3a;display:grid;place-items:center;animation:spin 3.6s linear infinite;animation-play-state:paused}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 40deg,rgba(255,255,255,.14) 60deg,transparent 85deg 210deg,rgba(255,255,255,.09) 235deg,transparent 260deg)}
+.disc i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#0c0b0a 0 2px,transparent 2.5px),radial-gradient(circle,#a23a3a,#6d1f1f);box-shadow:inset 0 0 0 1px rgba(255,220,220,.3)}
+.disc i::before{content:"";display:block;width:100%;height:100%;border-radius:50%;border:1px dashed rgba(255,230,230,.35);box-sizing:border-box;transform:scale(.7)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;top:-6px;right:-4px;width:3px;height:40px;background:linear-gradient(#d9d6cf,#8b8883);border-radius:2px;transform-origin:50% 3px;transform:rotate(-38deg);transition:transform .8s cubic-bezier(.4,0,.2,1);z-index:3;box-shadow:0 2px 4px #000}
+.arm::before{content:"";position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:50%;background:#bdbab4;box-shadow:inset 0 0 0 2px #77746e}
+.arm::after{content:"";position:absolute;bottom:-3px;left:-2px;width:7px;height:9px;background:#9c9a95;border-radius:1px}
+.vinyl.on .disc{animation-play-state:running}
+.vinyl.on .arm{transform:rotate(14deg)}
+.vtag{position:relative;margin-left:-14px;padding:7px 20px 8px 26px;background:var(--paperT,none) 0 0/240px,#e6e1d6;color:#25221e;text-align:left;box-shadow:0 8px 18px rgba(0,0,0,.6);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);transform:rotate(-2deg);transition:transform .4s}
+.vtag small{display:block;font:13px "IM Fell English",serif;letter-spacing:.2em;color:#6d675e;line-height:1.2}
+.vtag .script{display:block;font-size:27px;line-height:1}
+.vinyl:hover .vtag{transform:rotate(0) translateX(-2px)}
+.vinyl:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(max-width:600px){.vtag{display:none}.vinyl .rec{width:54px;height:54px}}
+@media(max-width:600px){nav .brand{display:none}nav .links{margin:0 auto}nav{gap:6px;padding:8px 10px}nav .links a{padding:10px 8px}}
+
+.view[hidden]{display:none}
+.col{width:min(100%,880px);margin:0 auto;padding:0 max(5vw,20px)}
+.wide{width:min(100%,1240px);margin:0 auto;padding:0 max(4vw,16px)}
+.pro{width:min(100%,600px);margin:0 auto;container-type:inline-size;text-align:center}
+.pro .chap{padding-top:clamp(90px,12vw,130px)}
+.pro .chap h2{font-size:clamp(52px,12cqw,74px)}
+.pz{position:relative;margin:0;opacity:0;transform:translateY(30px);transition:opacity 1.2s,transform 1.2s}
+.pz.in{opacity:1;transform:none}
+.pz img{display:block;width:100%;height:auto}
+.pz-tape{margin-top:8cqw}
+.pz-band img,.pz-scene img{-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.pz-tape img{transform:rotate(-1deg) scale(.96);transition:transform 1.8s cubic-bezier(.3,.6,.1,1)}
+.pz-tape.in img{transform:none}
+.pdrop{display:grid;justify-items:center;gap:1.6cqw;margin:4.7cqw auto 10.6cqw;font-size:clamp(16px,3.7cqw,23px);line-height:1.6;color:var(--ink)}
+.pdrop .dcl{display:flex;align-items:center;gap:2.4cqw;text-align:left}
+.pdrop .dc{position:relative;flex:none;width:9.5cqw}
+.pdrop .dc img{width:100%;display:block}
+.pdrop .dc b{position:absolute;inset:0;display:grid;place-items:center;padding:6% 4% 0 0;font:700 5cqw "Gowun Batang","Noto Serif KR",serif;color:#f1efe9}
+.pz-band p,.pz-scene .nb{margin:0;font-size:clamp(14px,3.6cqw,22px);line-height:1.55;color:#ecebe7}
+.pz-band p{position:absolute;left:0;right:0;top:50%;padding-top:4cqw;transform:translateY(-50%);text-shadow:0 0 14px #000}
+.pz-scene .nb{position:absolute;padding:2.6cqw 2cqw;background:rgba(10,10,10,.82);border:1px solid rgba(236,235,231,.35);box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.pend{padding:24cqw 0 22cqw}
+.pend .ko-d{font-size:clamp(19px,4cqw,25px);line-height:1.6}
+.pend .script{font-size:clamp(38px,9cqw,56px);margin-top:1.6cqw}
+.chap{text-align:center;padding:clamp(96px,13vw,150px) 0 10px}
+.chap h1,.chap h2{margin:0;font-size:clamp(60px,11vw,104px);font-weight:400}
+.chap .sub{display:block;margin-top:10px;color:var(--dim);letter-spacing:.5em;font-size:15px;padding-left:.5em}
+.lede{text-align:center;color:var(--dim);max-width:34em;margin:22px auto 0;font-size:clamp(16px,2vw,18px)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s,transform 1.1s}
+.rv.in{opacity:1;transform:none}
+h3.t{font:400 clamp(40px,6vw,60px) "Rouge Script",cursive;margin:0;line-height:1.1}
+h3.t+.k{display:block;font-size:14px;letter-spacing:.4em;color:#6d675e;margin:2px 0 18px}
+.two h3.t+.k,.magic h3.t+.k{color:var(--dim)}
+
+/* home */
+#cover{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;perspective:1200px}
+#cover .bgblur{position:absolute;inset:-40px;background:url(img/cover.jpg) center/cover;filter:blur(28px) brightness(.4);transform:scale(1.1)}
+.plate{position:relative;width:min(100vw,calc(100svh * 846 / 1288),846px);aspect-ratio:846/1288;container-type:inline-size;transform-style:preserve-3d;transition:transform .2s ease-out}
+.plate img{width:100%;height:100%;object-fit:cover;box-shadow:0 30px 90px #000}
+.plate .t{position:absolute;left:1.6%;right:0;top:22.5%;text-align:center;transform:translateZ(14px);z-index:2}
+.plate .t .ap{margin-left:-.14em}
+.plate .t .script{font-size:11.4cqw}
+.plate .t .fell{font-size:3.4cqw;letter-spacing:.7em;margin-left:.7em}
+body.locked .plate{transform:scale(1.35) translateY(4%);filter:brightness(.4) blur(3px)}
+body.opening .plate{animation:arrive 2.6s cubic-bezier(.3,.6,.1,1) backwards}
+@keyframes arrive{from{transform:scale(1.35) translateY(4%);filter:brightness(.4) blur(3px)}to{transform:none;filter:none}}
+.cue{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);color:var(--dim);font:italic 15px "IM Fell English",serif;text-align:center;z-index:2}
+.cue::after{content:"";display:block;width:1px;height:40px;margin:8px auto 0;background:linear-gradient(var(--ink),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.p{font-size:clamp(17px,2.6vw,25px);line-height:1.95;text-align:center;margin:clamp(48px,8vw,90px) 0;font-weight:500;text-wrap:balance}
+.scene{max-width:620px;margin:40px auto 70px;padding:0 4px}
+.scene .bell{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--dim);font-size:14px;margin-bottom:34px}
+.scene .bell .fell{letter-spacing:.35em;color:#d6d4ce;border:1px solid rgba(236,235,231,.35);outline:1px solid rgba(236,235,231,.12);outline-offset:-4px;padding:5px 12px 5px 16px}
+.scene .nar{font-size:17px;line-height:1.95;color:#cfccc5;margin:0 0 28px}
+.scene .q{margin:0 0 30px;padding:18px 22px 18px 26px;border-left:1px solid rgba(236,235,231,.35);background:linear-gradient(90deg,rgba(255,255,255,.04),transparent 80%)}
+.scene .q cite{display:block;font:italic 15px "IM Fell English",serif;letter-spacing:.12em;color:#9d9a93;margin-bottom:8px}
+.scene .q .en{font:italic 19px/1.55 "IM Fell English",serif;color:var(--ink);margin:0 0 6px}
+.scene .q .ko{font-size:15px;color:var(--dim);margin:0}
+.scene .q.ivo{border-left-color:#a23a3a;background:linear-gradient(90deg,rgba(162,58,58,.10),transparent 80%)}
+.scene .q.ivo cite{color:#c98a8a}
+.scene .q.last{text-align:center;border:0;background:none;padding-top:10px}
+.scene .q.last .en{font-size:clamp(40px,7vw,58px);line-height:1.1;margin-bottom:10px}
+.drop{display:flex;gap:18px;align-items:center;justify-content:center;text-align:left}
+.drop .dc{position:relative;flex:none;width:clamp(84px,14vw,128px);align-self:flex-start}
+.drop .dc img{width:100%;display:block}
+.drop .dc b{position:absolute;inset:0;display:grid;place-items:center;padding:6% 4% 0 0;font:700 clamp(34px,5.6vw,52px) "Gowun Batang","Noto Serif KR",serif;color:#f1efe9;text-shadow:0 0 12px rgba(255,255,255,.35)}
+.frame{position:relative;margin:0 calc(-1 * max(5vw,20px));perspective:1100px}
+.frame{background:none}.frame img{-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);width:100%;transform-origin:50% 100%;transform:rotateX(18deg) scale(.94);clip-path:inset(48% 0 48% 0);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1),transform 1.6s cubic-bezier(.6,0,.2,1)}
+.frame.in img{clip-path:inset(0);transform:none}
+.over{position:absolute;left:0;right:0;bottom:7%;text-align:center;z-index:2}
+.over .fell{font-size:clamp(18px,3vw,28px);color:var(--dim)}
+.over .ko-d{font-size:clamp(23px,5.4vw,50px);display:block;padding:0 12px}
+.oval{position:relative;margin:clamp(90px,14vw,170px) auto clamp(60px,10vw,120px);width:min(100%,640px);aspect-ratio:1.55;display:grid;place-items:center;text-align:center}
+.oval svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.oval .ring{stroke-dasharray:0 13;stroke-linecap:round;stroke-dashoffset:900}
+.oval.in .ring{animation:pearl 3s ease-out forwards}
+@keyframes pearl{from{stroke-dashoffset:900;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+.oval .ko-d{font-size:clamp(21px,4.2vw,36px);line-height:1.55}
+.oval .script{font-size:clamp(40px,7.6vw,64px);margin-top:4px}
+.portals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,30px);padding-bottom:clamp(70px,10vw,130px)}
+.portal{position:relative;display:block;aspect-ratio:3/4.4;text-decoration:none;perspective:1200px;border-radius:48% 48% 4px 4px/24% 24% 4px 4px;overflow:hidden;box-shadow:0 20px 50px #000;outline-offset:6px}
+.portal>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
+.portal .door{width:50%;padding:12% 8%;gap:6%;transition:transform 1s cubic-bezier(.5,0,.2,1)}
+.portal .door::before,.portal .door::after{height:10px;background-size:16px 10px,auto}
+.portal .door b{width:22px;height:22px;margin-top:-11px;border-width:2px}
+.portal .door.l b{right:12%}.portal .door.r b{left:12%}
+.portal:hover .door.l,.portal:focus-visible .door.l{transform:rotateY(-78deg)}
+.portal:hover .door.r,.portal:focus-visible .door.r{transform:rotateY(78deg)}
+.portal .lab{position:absolute;left:0;right:0;bottom:8%;text-align:center;z-index:3;text-shadow:0 2px 12px #000}
+.portal .lab .script{font-size:clamp(30px,4.4vw,54px)}
+.portal .lab small{display:block;letter-spacing:.35em;font-size:14px;color:#d8d6d0}
+@media(hover:none){.portal .door.l{transform:rotateY(-38deg)}.portal .door.r{transform:rotateY(38deg)}}
+@media(max-width:700px){.portals{grid-template-columns:1fr;max-width:380px;margin:0 auto}.portal{aspect-ratio:3/3.2}}
+
+/* world */
+.ledger{width:min(100%,780px);margin:clamp(40px,6vw,70px) auto 0;transform:rotate(-.6deg)}
+.ledger dl{margin:0;display:grid;grid-template-columns:9.5em 1fr;font-size:16px}
+.ledger dt,.ledger dd{margin:0;padding:12px 0;border-bottom:1px dashed rgba(37,34,30,.35)}
+.ledger dt{font:14px "IM Fell English",serif;letter-spacing:.08em;padding-top:14px;color:#5c5650}
+.ledger dd{font-family:"Gowun Batang",serif;font-weight:700}
+.intro{font-size:clamp(17px,2.2vw,20px);line-height:1.95;margin:0 0 6px}
+.magic{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,60px);align-items:center;margin-top:clamp(70px,10vw,120px)}
+.magic .big{font:400 clamp(120px,22vw,240px)/.85 "IM Fell English",serif;text-align:center}
+.magic .big small{display:block;font:15px "Noto Serif KR",serif;letter-spacing:.3em;color:var(--dim);margin-top:16px}
+.magic ul{padding-left:1.1em;margin:14px 0 0}.magic li{margin:6px 0}
+.majors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.mj{position:relative;padding:28px 22px 24px;border:1px solid rgba(236,235,231,.22);outline:1px solid rgba(236,235,231,.08);outline-offset:-8px;background:linear-gradient(160deg,#191816,#0e0d0c);text-align:center;transition:transform .4s,box-shadow .4s,opacity 1.1s}
+.mj:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 18px 40px #000}
+.mj .n{font:15px "IM Fell English",serif;color:#8f8b84;letter-spacing:.3em}
+.mj h4{margin:6px 0 2px;font:400 24px "Diphylleia",serif}
+.mj .en{font:italic 15px "IM Fell English",serif;color:var(--dim)}
+.mj p{font-size:15px;margin:12px 0 0;color:#cfccc6}
+.mj .who{display:block;margin-top:12px;font-size:14px;color:#c9a9a9}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:clamp(60px,9vw,110px);align-items:start}
+.house{margin-top:28px}
+.bldg{position:relative;border:2px solid #2a2622;border-top:0}
+.roof{height:clamp(60px,9vw,96px);background:#2a2622;clip-path:polygon(0 100%,10% 30%,22% 30%,22% 0,28% 0,28% 30%,50% 30%,60% 0,70% 30%,90% 30%,100% 100%);margin:0 -2px}
+.fl{display:grid;grid-template-columns:4.2em 1fr;border-top:1.5px solid #2a2622;font-size:15px}
+.fl b{font:18px "IM Fell English",serif;display:grid;place-items:center;border-right:1.5px solid #2a2622;background:rgba(42,38,34,.06)}
+.fl div{padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.room{border:1px solid rgba(42,38,34,.5);padding:2px 10px;border-radius:3px;font-family:"Gowun Batang",serif;font-weight:700;font-size:14px;background:rgba(255,255,255,.25)}
+.room.you{background:#2a2622;color:#efede8}
+.room.pin{border-color:#8e2a2a;color:#7a2222}
+.fl.top div{font-style:italic}
+.hnote{font-size:15px;margin-top:16px;color:#4b463f}
+.places{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.places span{border:1px solid rgba(236,235,231,.25);padding:6px 14px;border-radius:999px;font-size:15px;background:rgba(0,0,0,.25)}
+.places span em{font-style:normal;color:var(--dim);font-size:14px;margin-left:6px}
+.life{margin:22px 0 0;padding:0;list-style:none}
+.life li{padding:12px 0;border-bottom:1px solid rgba(236,235,231,.12)}
+.life b{font-weight:600;margin-right:8px}
+.tl{list-style:none;margin:30px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:4.2em;top:8px;bottom:8px;border-left:1px dashed rgba(236,235,231,.3)}
+.tl li{display:grid;grid-template-columns:4.2em 1fr;gap:0 22px;padding:9px 0;position:relative}
+.tl li::after{content:"";position:absolute;left:calc(4.2em - 4px);top:20px;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 8px rgba(255,255,255,.5)}
+.tl time{font:19px "IM Fell English",serif;text-align:right;color:var(--dim);padding-right:14px;white-space:nowrap}
+.tl li.hot::after{background:#a23a3a;box-shadow:0 0 10px #a23a3a}
+.tl li.hot b{color:#e4c4c4;font-weight:500}
+#rules{padding:clamp(70px,10vw,120px) 0 20px}
+.parch{width:min(92vw,760px);margin:0 auto;aspect-ratio:846/1560;position:relative;container-type:inline-size;perspective:1600px}
+.parch .pg{position:absolute;inset:0;background:url(img/rules.jpg) center/cover;transform-origin:50% 0;transform:rotateX(-88deg);opacity:.2;transition:transform 1.8s cubic-bezier(.5,0,.2,1),opacity 1s;box-shadow:0 40px 80px #000}
+.parch.in .pg{transform:none;opacity:1}
+.parch .body{position:absolute;left:16%;right:14%;top:28.6%;color:#262421;opacity:0;transition:opacity 1s 1.4s}
+.parch.in .body{opacity:1}
+.parch h3{margin:0;text-align:center;font-size:7cqw;line-height:1.1;color:#2b2926}
+.parch .sub{display:block;text-align:center;font-size:2.4cqw;letter-spacing:.5em;color:#57534d;margin:.6cqw 0 4cqw}
+.parch ol{list-style:none;margin:0;padding:0}
+.parch li{display:grid;grid-template-columns:8cqw 1fr;font-size:3cqw;line-height:1.5;margin-bottom:2.5cqw;opacity:0;transform:translateX(-12px);transition:.8s}
+.parch.in li{opacity:1;transform:none}
+.parch li span{font:3cqw "IM Fell English",serif;color:#7a2222;padding-top:.3cqw}
+.parch .sign{text-align:center;color:#6d6963;font-size:2.4cqw;margin-top:1cqw}
+.dress{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;margin-top:30px}
+.uni h4{margin:0;font:400 clamp(38px,5vw,52px) "Rouge Script",cursive}
+.uni p{margin:4px 0 26px;font-size:16px;line-height:1.9}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:0 28px;margin-top:10px}
+.people div{padding:14px 0;border-bottom:1px dashed rgba(37,34,30,.35);font-size:15px}
+.people b{display:block;font:18px "IM Fell English",serif}
+.people b small{font:14px "Noto Serif KR",serif;color:#6d675e;margin-left:6px}
+
+/* candidates */
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;width:min(100%,1240px);margin:0 auto;padding:clamp(110px,12vw,160px) max(4vw,16px) 0;perspective:1400px}
+.reg .it{font-style:italic;color:var(--dim);font-size:19px}
+.reg h1{font:400 clamp(84px,12vw,150px)/.95 "Rouge Script",cursive;margin:6px 0 0}
+.reg .of{font-size:clamp(42px,6vw,76px);margin:-.02em 0 0 1.3em}
+.pearl{height:12px;width:255px;max-width:100%;margin:28px 0 16px;background:radial-gradient(circle at 40% 40%,#fff,#a19f9a 55%,transparent 62%) 0 50%/15px 12px repeat-x;filter:drop-shadow(0 0 4px rgba(255,255,255,.3))}
+.reg .k{display:block;letter-spacing:.5em;font-size:15px;color:#d6d4ce}
+.reg p{color:var(--dim);margin:14px 0 0;font-size:16px}
+.reg .nos{display:block;margin-top:20px;letter-spacing:.3em;font-size:14px;color:#77746e}
+.reg-t>*{opacity:0;transform:translateY(18px);transition:opacity 1s,transform 1s}
+.reg.in .reg-t>*{opacity:1;transform:none}
+.reg-t>:nth-child(2){transition-delay:.15s}.reg-t>:nth-child(3){transition-delay:.3s}.reg-t>:nth-child(4){transition-delay:.45s}.reg-t>:nth-child(5){transition-delay:.55s}.reg-t>:nth-child(6){transition-delay:.65s}.reg-t>:nth-child(7){transition-delay:.75s}
+.reg-ph{margin:0;position:relative;background:var(--paperT,none) 0 0/300px,#e6e1d6;padding:14px 14px 52px;box-shadow:0 30px 70px rgba(0,0,0,.75);transform:rotateY(-28deg) rotate(4deg) translateX(40px);opacity:0;transition:transform 1.6s cubic-bezier(.3,.6,.1,1),opacity 1.2s}
+.reg.in .reg-ph{transform:rotate(2deg);opacity:1}
+.reg-ph::before{content:"";position:absolute;z-index:3;top:-14px;left:50%;width:140px;height:32px;transform:translateX(-50%) rotate(-4deg);background:rgba(214,206,186,.6);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.reg-ph .xer{aspect-ratio:846/614}
+.reg-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2.6s cubic-bezier(.3,.6,.1,1)}
+.reg.in .reg-ph img{transform:none}
+.reg-ph figcaption{position:absolute;left:20px;right:20px;bottom:12px;display:flex;justify-content:space-between;color:#2b2926;font:italic 18px "IM Fell English",serif}
+@media(max-width:760px){.reg{grid-template-columns:1fr}.reg-ph{max-width:520px;margin:10px auto 0}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(40px,6vw,70px)}
+.tile{display:block;text-decoration:none;background:var(--paperT,none) 0 0/300px,#e9e4d9;color:var(--pi);padding:12px 12px 18px;box-shadow:0 18px 40px rgba(0,0,0,.6);transform:rotate(var(--r));transition:transform .4s,opacity 1.1s;position:relative}
+.tile:hover,.tile:focus-visible{transform:rotate(0) translateY(-8px) scale(1.02);outline:none}
+.tile .xer{aspect-ratio:1/1.1}
+.tile .xer img{width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 12%;transition:transform .8s}
+.tile:hover .xer img{transform:scale(1.06)}
+.tile .no{position:absolute;top:22px;left:22px;z-index:3;font:15px "IM Fell English",serif;color:#efede8;letter-spacing:.2em}
+.tile .nm{font:400 clamp(34px,4vw,48px)/1.1 "Rouge Script",cursive;margin-top:10px}
+.tile .ko{font:700 16px "Gowun Batang",serif}
+.tile .meta{font-size:14px;color:#5c5650}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rel{position:relative;aspect-ratio:16/11;margin:30px auto 0;container-type:inline-size;background:var(--paperT,none) 0 0/360px,#2a2724;box-shadow:inset 0 0 120px #000,0 20px 50px #000;border:10px solid #1a1612;outline:1px solid #3a332b}
+.rel svg{position:absolute;inset:0;width:100%;height:100%}
+.rel line{stroke:#a33333;stroke-width:.35;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 2.4s .6s}
+.rel.in line{stroke-dashoffset:0}
+.pol{position:absolute;width:15%;transform:translate(-50%,-50%) rotate(var(--r));background:#ece8df;padding:.7cqw .7cqw 2.6cqw;box-shadow:0 1cqw 2cqw rgba(0,0,0,.7);text-decoration:none;color:#333;transition:transform .3s;z-index:2}
+.pol:hover{transform:translate(-50%,-50%) rotate(0) scale(1.08);z-index:5}
+.pol img{aspect-ratio:1/1.05;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.3)}
+.pol span{position:absolute;left:8%;bottom:.4cqw;font:clamp(10px,1.7cqw,17px) "IM Fell English",serif}
+.pol.you .q{aspect-ratio:1/1.05;background:#1d1b19;display:grid;place-items:center;color:#8b867e;font:4cqw "Rouge Script",cursive}
+.pol::before{content:"";position:absolute;top:-.6cqw;left:50%;width:1.6cqw;height:1.6cqw;margin-left:-.8cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0a0a0,#7a1d1d);box-shadow:0 .2cqw .4cqw #000;z-index:2}
+.rel line.mx{stroke:rgba(190,40,40,.45);filter:blur(3px)}
+.rel line.mn{stroke:#b23434;opacity:1}
+.rel line.st{stroke:#f0b5b5;stroke-dasharray:4 5}
+.rel.in line.st{stroke-dashoffset:0}
+.pol.hero{box-shadow:0 0 0 2px rgba(162,58,58,.55),0 1cqw 3cqw rgba(0,0,0,.8),0 0 4cqw rgba(160,40,40,.35)}
+.pol.you .q{background:radial-gradient(circle at 50% 40%,#2a2522,#141210 70%);box-shadow:inset 0 0 2cqw #000}
+.rl.main{display:grid;justify-items:center;gap:0;padding:.35em 1.1em .45em;background:var(--paperT,none) 0 0/200px,#efe9dd;transform:translate(-50%,-50%) rotate(-3deg);z-index:4;box-shadow:0 3px 10px rgba(0,0,0,.6);clip-path:polygon(8% 0,100% 0,100% 100%,8% 100%,0 50%)}
+.rl.main .script{font-size:clamp(20px,2.6cqw,30px);line-height:1;color:#7a1d1d}
+.rl.main small{font:700 clamp(13px,1.3cqw,14px) "Gowun Batang",serif;color:#2b2926}
+.rl{position:absolute;transform:translate(-50%,-50%);background:#ece8df;color:#2b2926;font-size:clamp(10px,1.45cqw,15px);padding:.2em .7em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.5);font-family:"Gowun Batang",serif;font-weight:700;z-index:3}
+.rlist{list-style:none;padding:0;margin:26px auto 0;max-width:860px;columns:2;column-gap:40px}
+.rlist li{break-inside:avoid;padding:10px 0;border-bottom:1px solid rgba(236,235,231,.12);font-size:15px}
+.rlist b{font-weight:600}
+@media(max-width:600px){.rl.main{padding:.25em .8em .35em}.rl.main .script{font-size:19px}.rel{aspect-ratio:3/5;border-width:6px}.pol{width:26%;padding:1.4cqw 1.4cqw 5.6cqw}.pol span{font-size:13px;bottom:1cqw}.pol.you .q{font-size:8cqw}.pol::before{width:3.4cqw;height:3.4cqw;margin-left:-1.7cqw;top:-1.4cqw}.rl{font-size:13px;padding:.15em .55em}.rlist{columns:1}}
+
+/* profile */
+.pf{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(26px,5vw,64px);align-items:start;padding-top:clamp(90px,11vw,130px)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--dim);text-decoration:none;font-size:15px;min-height:44px;margin-bottom:8px}
+.back:hover{color:var(--ink)}
+.portrait{position:sticky;top:76px}
+.portrait .ph{padding:14px 14px 56px;background:var(--paperT,none) 0 0/300px,#e9e4d9;box-shadow:0 24px 60px rgba(0,0,0,.7);transform:rotate(-1.2deg);position:relative}
+.portrait .xer{aspect-ratio:1/1.05}
+.portrait .xer img{width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 10%;transition:opacity .25s}
+.portrait .cap{position:absolute;left:18px;right:18px;bottom:8px;display:flex;justify-content:space-between;align-items:baseline;color:#2b2926}
+.portrait .cap .script{font-size:38px}
+.portrait .cap small{font:15px "IM Fell English",serif}
+.faces{display:flex;gap:10px;margin-top:22px;justify-content:center}
+.faces button{width:60px;height:60px;padding:0;border:1px solid #4a4743;border-radius:50%;overflow:hidden;cursor:pointer;background:#111;opacity:.55;transition:.3s}
+.faces button img{width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 10%}
+.faces button[aria-pressed=true],.faces button:hover{opacity:1;border-color:var(--ink);transform:translateY(-3px)}
+.faces button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pf h1{margin:0;font:400 clamp(58px,9vw,96px)/1 "Rouge Script",cursive}
+.pf .ko{font:400 clamp(26px,3.4vw,34px) "Diphylleia",serif;margin-top:6px}
+.pf .tag{color:var(--dim);font-size:15px;margin-top:4px}
+.quote{margin:28px 0 0;padding:16px 0 16px 22px;border-left:2px solid #8e2a2a}
+.quote .fell{font-size:clamp(22px,2.8vw,28px);font-style:italic;line-height:1.35}
+.quote p{margin:6px 0 0;color:var(--dim)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:28px 0 0}
+.facts div{padding:10px 0;border-bottom:1px dashed rgba(236,235,231,.2)}
+.facts dt{font:14px "IM Fell English",serif;letter-spacing:.15em;color:var(--dim)}
+.facts dd{margin:2px 0 0;font-family:"Gowun Batang",serif;font-weight:700}
+.facts .w{grid-column:1/-1}
+.bar{display:grid;grid-template-columns:7.5em 1fr 3em;gap:12px;align-items:center;font-size:15px;margin:10px 0}
+.bar i{height:8px;background:rgba(236,235,231,.1);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,#8e2a2a,#d9d6cf);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.3,.6,.1,1) .3s}
+.bars.in .bar i::after{transform:none}
+.bar span{text-align:right;font-family:"IM Fell English",serif}
+.blk{margin-top:34px}
+.blk h4{margin:0 0 8px;font:400 15px "IM Fell English",serif;letter-spacing:.3em;color:var(--dim)}
+.blk p{margin:0}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 span{border:1px solid rgba(236,235,231,.25);border-radius:999px;padding:4px 14px;font-size:15px}
+.chips2.no span{border-style:dashed;color:var(--dim)}
+.names{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:italic 18px "IM Fell English",serif}
+.names i{font-style:normal;color:#b04040}
+.names small{font:13px "Noto Serif KR",serif;color:var(--dim);display:block;font-style:normal}
+.names span{text-align:center}
+.pcard{margin:clamp(60px,8vw,100px) auto 0;width:min(100%,780px)}
+.pnav{display:flex;justify-content:space-between;gap:12px;margin:50px auto 0;width:min(100%,780px);padding-bottom:80px}
+.pnav a{display:flex;flex-direction:column;text-decoration:none;color:var(--dim);min-height:44px;font-size:14px}
+.pnav a b{font:400 34px "Rouge Script",cursive;color:var(--ink)}
+.pnav a:last-child{text-align:right}
+.idc{perspective:1400px;cursor:pointer;background:none;border:0;padding:0;color:inherit;text-align:left;display:block;width:100%}
+.idc .in3{position:relative;aspect-ratio:780/480;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.idc.flip .in3{transform:rotateY(180deg)}
+.idc canvas,.idc .back2{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:2.1%;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.idc .back2{transform:rotateY(180deg);background:#0e0e0e;border:1px solid #3a3936;display:grid;place-items:center;text-align:center;padding:6%;container-type:inline-size}
+.idc .back2 .script{font-size:12cqw}
+.idc .back2 p{margin:3cqw 0 0;font-size:3.6cqw;color:var(--dim)}
+.idc .back2 .fell{font-size:2.6cqw;letter-spacing:.3em;margin-top:5cqw;color:#77746e}
+.idc:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.hint{text-align:center;color:var(--dim);font-size:14px;margin-top:14px}
+@media(max-width:860px){.pf{grid-template-columns:1fr}.portrait{position:relative;top:0;max-width:440px;margin:0 auto;width:100%}}
+
+/* maker */
+.mk{width:min(100%,1240px);margin:40px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:80px}
+.preview{position:sticky;top:80px;order:2}
+.preview canvas{width:100%;height:auto;border-radius:2%;box-shadow:0 24px 60px #000;transition:transform .25s ease-out}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.form .full{grid-column:1/-1}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--dim)}
+.form input,.form select{font:16px "Noto Serif KR",serif;color:var(--ink);background:#0f0f0f;border:0;border-bottom:1px dashed rgba(236,235,231,.4);border-radius:0;padding:11px 4px;background:transparent;min-height:46px;width:100%}
+.form option{background:#111;color:var(--ink)}
+.form input[type=range]{padding:0;min-height:30px;accent-color:#d9d6cf}
+.form input:focus-visible,.form select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.drop-zone{grid-column:1/-1;border:1px dashed #55534e;outline:1px solid rgba(236,235,231,.08);outline-offset:-6px;padding:18px;text-align:center;color:var(--dim);cursor:pointer;min-height:76px;display:grid;place-items:center}
+.drop-zone.on{border-color:var(--ink);color:var(--ink)}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.acts button{font:15px "Noto Serif KR",serif;color:var(--ink);background:#111;border:1px solid rgba(236,235,231,.35);outline:1px solid rgba(236,235,231,.12);outline-offset:-5px;padding:10px 18px;min-height:44px;cursor:pointer;transition:background .25s,color .25s}
+.chips button:hover,.acts button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--paperT,none) 0 0/300px,#e6e1d6;color:#25221e;outline-color:rgba(37,34,30,.4)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts .main{background:var(--paperT,none) 0 0/300px,#e6e1d6;color:#25221e;border-color:#e6e1d6;outline-color:rgba(37,34,30,.45);font-weight:600;padding:12px 30px;letter-spacing:.08em}
+.acts .main:hover{box-shadow:0 0 18px rgba(255,255,255,.25)}
+.note{font-size:14px;color:var(--dim);margin-top:10px;min-height:1.4em}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.85);display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.modal img{max-height:78svh;width:auto;margin:0 auto;border-radius:12px}
+.modal p{text-align:center;color:var(--dim);margin:14px 0}
+.modal button{display:block;margin:0 auto}
+@media(max-width:860px){.mk{grid-template-columns:1fr}.preview{position:relative;top:0;order:0}.magic,.two,.dress{grid-template-columns:1fr}.majors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.majors{grid-template-columns:1fr}.tiles{gap:14px}.tile{padding:8px 8px 12px}.tile .no{top:16px;left:16px}.ledger dl{grid-template-columns:1fr}.ledger dt{border:0;padding-bottom:0}}
+
+footer{text-align:center;padding:60px 0 40px;font:15px "IM Fell English",serif;letter-spacing:.3em;color:#77746e}
+footer .script{font-size:clamp(50px,8vw,80px);letter-spacing:0;color:var(--ink);display:block}
+footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;color:var(--dim);margin:6px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.frame img{clip-path:none;transform:none}.rv{opacity:1;transform:none}.rel line{stroke-dashoffset:0}}
+</style>
+</head>
+<body class="locked">
+<div class="film"></div><div class="grain"></div><div class="dust"></div><div class="vignette"></div>
+<button class="vinyl" id="mus" aria-pressed="false" aria-label="배경 음악 켜기"><span class="rec"><span class="disc"><i></i></span><span class="arm"></span></span><span class="vtag"><small id="vst">PAUSED</small><span class="script">Velvet Curfew</span></span></button>
+<audio id="bgm" src="audio/velvet-curfew.mp3" loop preload="auto"></audio>
+
+<div id="gate">
+ <div class="light"></div>
+ <div class="door l"><i></i><i></i><i></i><b></b></div>
+ <div class="door r"><i></i><i></i><i></i><b></b></div>
+ <div class="seal">
+  <div class="script glow">St. Aubrey's</div>
+  <div class="fell">ACADEMY</div>
+  <button class="enter" id="enter" aria-label="문을 열고 들어가기"><svg viewBox="0 0 250 132" aria-hidden="true"><defs><radialGradient id="pg2" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".85" stop-color="#9c9a95"/></radialGradient></defs><ellipse class="pr" pathLength="100" cx="125" cy="66" rx="120" ry="61" fill="none" stroke="url(#pg2)" stroke-width="6"/><ellipse cx="125" cy="66" rx="110" ry="52" fill="none" stroke="#cfcdc7" stroke-width=".8" stroke-dasharray="1 4" opacity=".6"/></svg><span class="script">Enter</span><small>문을 열고 들어가기</small></button>
+  <small>Lux in Tenebris</small>
+  <span class="snd">소리가 함께 나와요</span>
+ </div>
+</div>
+<div id="curtain" aria-hidden="true"><div class="door l"><i></i><i></i><i></i><b></b></div><div class="door r"><i></i><i></i><i></i><b></b></div><div class="crest script glow">St. Aubrey's</div></div>
+
+<nav aria-label="사이트 메뉴">
+ <a class="brand" href="#home">St. Aubrey's</a>
+ <div class="links"><a href="#home" data-v="home">프롤로그</a><a href="#world" data-v="world">세계관</a><a href="#candidates" data-v="candidates">후보생</a><a href="#maker" data-v="maker">카드 만들기</a></div>
+</nav>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+ <header id="cover">
+  <div class="bgblur"></div>
+  <div class="plate" id="plate">
+   <img src="img/cover.jpg" alt="바로크 장식 액자 아래 비 내리는 언덕 위의 검은 첨탑 학교">
+   <div class="t"><div class="script glow">St. Aubrey<span class="ap">'</span>s</div><div class="fell">ACADEMY</div></div>
+  </div>
+  <div class="cue">scroll</div>
+ </header>
+ <div class="pro">
+  <div class="chap rv"><h2 class="script glow">Once upon a time,</h2><span class="sub">옛날 옛적에</span></div>
+  <figure class="pz pz-tape rv"><img src="img/p_spire.png" alt="테이프로 붙인 첨탑 학교 사진과 말린 꽃"></figure>
+  <p class="pdrop rv"><span class="dcl"><span class="dc"><img src="img/dropcap.png" alt=""><b>아</b></span><span>주 오래전, 요크셔 황야<br>너머 외딴 언덕 위에</span></span><span class="l3">검은 첨탑의 아카데미가 세워졌다.</span></p>
+  <div class="pz pz-band rv"><img src="img/p_bg1.jpg" alt=""><p>정치와 법, 검술과 마법.<br>나라를 다스릴 자는 모두 이곳을 거쳤다.</p></div>
+  <div class="pz pz-scene rv" style="aspect-ratio:846/1306"><img src="img/p_class.jpg" alt="남자 후보생들의 낡은 단체 사진과 붉은 실이 감긴 빈 의자">
+   <p class="nb" style="left:48.2%;top:8.4%;width:47%">그 문이 여자에게<br>열린 적은 없었다.</p>
+   <p class="nb" style="left:4.7%;top:76.3%;width:38%">이백 년 동안,<br>단 한 번도.</p></div>
+  <div class="pz pz-band rv"><img src="img/p_bg2.jpg" alt=""><p>그런데 올가을,<br>이백 년 만에 처음으로 그 문이 열렸다.</p></div>
+  <div class="pz pz-scene rv" style="aspect-ratio:846/860"><img src="img/p_hall.jpg" alt="빛이 드는 성당식 창의 대강당">
+   <p class="nb" style="left:4.7%;top:10.5%;width:51.7%">개강 첫날의 대강당.</p>
+   <p class="nb" style="left:18.4%;top:64%;width:76.8%">늘 비어 있던 맨 앞줄에<br>여섯 명의 여성 후보생이 앉았다.</p></div>
+  <div class="pend rv"><div class="ko-d glow">그 여섯 중 하나가<br>바로 당신이다.</div><div class="script glow">Welcome, Candidate.</div></div>
+ </div>
+ <div class="wide portals">
+  <a class="portal rv" href="#world"><img src="img/spire.jpg" alt=""><div class="door l"><i></i><i></i><b></b></div><div class="door r"><i></i><i></i><b></b></div><div class="lab"><div class="script glow">The World</div><small>세계관</small></div></a>
+  <a class="portal rv" href="#candidates" style="transition-delay:.15s"><img src="img/register.jpg" alt=""><div class="door l"><i></i><i></i><b></b></div><div class="door r"><i></i><i></i><b></b></div><div class="lab"><div class="script glow">Candidates</div><small>후보생</small></div></a>
+  <a class="portal rv" href="#maker" style="transition-delay:.3s"><img src="img/mirrors.jpg" alt="" style="object-position:50% 30%"><div class="door l"><i></i><i></i><b></b></div><div class="door r"><i></i><i></i><b></b></div><div class="lab"><div class="script glow">Card Maker</div><small>카드 만들기</small></div></a>
+ </div>
+</section>
+
+<!-- WORLD -->
+<section class="view" id="v-world" hidden>
+ <div class="col">
+  <div class="chap"><h1 class="script glow">The World</h1><span class="sub">세계관</span></div>
+  <p class="lede">영국 북부 요크셔 황야와 오래된 귀족 사회를 닮은 가상의 나라. 비와 석조, 촛불과 원목의 차가운 품위 속에서 다정함이 조금씩 새어 나오는 곳이다.</p>
+  <div class="sheet tape ledger rv">
+   <h3 class="t" style="margin-top:20px">St. Aubrey's Academy</h3><span class="k">기관 개요</span>
+   <p class="intro">이 나라를 이끌 사람을 길러 내는 성인 엘리트 아카데미. 이곳에 ‘학생’은 없다. 들어온 사람은 모두 <b>후보생(Candidate)</b>이라 부른다.</p>
+   <dl>
+    <dt>FOUNDED</dt><dd>약 200년 전, 요크셔 황야 너머 외딴 언덕</dd>
+    <dt>COURSE</dt><dd>2년 기숙 과정</dd>
+    <dt>ADMISSION</dt><dd>만 19세 이상, 가문 추천과 면접</dd>
+    <dt>MEMBERS</dt><dd>남성 후보생 약 300명, 올해 처음 들어온 여성 후보생 6명</dd>
+    <dt>AFTER</dt><dd>수료하면 옥스브리지 특별전형, 법조계, 정계, 왕실 근위대, 대사관 추천권</dd>
+    <dt>MOTTO</dt><dd>Lux in Tenebris, 어둠 속의 빛</dd>
+   </dl>
+  </div>
+ </div>
+
+ <div class="wide">
+  <div class="magic">
+   <div class="big rv glow">1%<small>마법을 가진 사람</small></div>
+   <div class="rv">
+    <h3 class="t glow">Magic</h3><span class="k">마법과 일상</span>
+    <p>마법은 누구나 알지만 드문 재능이다. 인구의 1%만 가지고 있고, 의사처럼 국가 자격으로 관리한다. 아카데미에서는 생활 마법과 전공 실습이 일상이다.</p>
+    <ul>
+     <li>결계를 겹쳐 친 연습장, 기사학의 검술과 방어 마법</li>
+     <li>온실의 약초와 치유술</li>
+     <li><b>서약 마법</b>: 소리 내어 정한 규칙과 잉크로 쓴 계약은 실제로 사람을 묶는다</li>
+     <li>환영이나 목소리 흉내 같은 잔재주</li>
+    </ul>
+    <p>오래된 가문일수록 재능이 대를 잇는다. 그래서 마법은 곧 신분이고 정치력이며, 아카데미 안 계급 갈등의 뿌리다.</p>
+   </div>
+  </div>
+
+  <div class="chap rv" style="padding-top:clamp(70px,10vw,120px)"><h2 class="script glow">Six Faculties</h2><span class="sub">여섯 개의 전공</span></div>
+  <div class="majors" id="majors"></div>
+  <p class="hint">마법 재능이 없어도 기사학, 법, 외교, 예술로 입소할 수 있어요.</p>
+
+  <div class="two">
+   <div class="rv">
+    <h3 class="t glow">The First Six</h3><span class="k">첫 여성 기수</span>
+    <p>여성 입소는 원장 이멜다 크레인이 밀어붙였다. 애쉬포드 가문을 비롯한 이사회의 전통파는 반대했다.</p>
+    <p>여성 기숙관(옛 관리관 별채)은 공사가 늦어졌다. 그래서 여성 후보생 여섯 명은 남성 기숙관에 흩어져 임시로 배정됐다.</p>
+    <p>반응은 사람마다 다르다. 호기심, 허세, 추파, 장난, 관심 없는 척 귀 기울이기, 불편함. 여자의 전공과 실력을 미리 재단하는 낡은 버릇도 남아 있다. 그래도 함께 지내다 보면 입소의 화제성은 잦아들고, 결국 남는 건 각자의 성격과 쌓인 관계다.</p>
+    <ul class="life">
+     <li><b>연락</b>문틈 쪽지, 우편함, 게시판.</li>
+     <li><b>외출</b>허가제. 출석 확인과 야간 점검이 있다.</li>
+    </ul>
+   </div>
+   <div class="sheet tape house rv" style="transform:rotate(.8deg)">
+    <h3 class="t" style="margin-top:20px">Ashford House</h3><span class="k">당신이 머무는 기숙관</span>
+    <div class="roof"></div>
+    <div class="bldg">
+     <div class="fl top"><b>Roof</b><div>4층 창문에서 납판 지붕을 지나 종탑 쪽으로. 누군가의 밤길.</div></div>
+     <div class="fl"><b>4F</b><div><span class="room">앰브로즈의 방</span><span class="room pin">이보의 방</span><span class="room you">당신의 방</span><span>작은 욕실 하나, 차 탕비실</span></div></div>
+     <div class="fl"><b>3F</b><div><span>2년차 후보생 방</span><span class="room">비비안의 방</span></div></div>
+     <div class="fl"><b>2F</b><div><span>1년차 후보생 방, 공동 욕실</span></div></div>
+     <div class="fl"><b>1F</b><div><span>관리관 사택, 식당, 벽난로 라운지, 우편함</span></div></div>
+    </div>
+    <p class="hnote">당신의 방은 4층 복도 끝 옛 손님방이다. 이보의 방과 사이 벽이 얇고 창가가 붙어 있어 창문으로 말이 오간다. 욕실은 시간표를 짜서 나눠 쓴다.</p>
+   </div>
+  </div>
+
+  <div class="two">
+   <div class="rv">
+    <h3 class="t glow">Michaelmas Term</h3><span class="k">첫 학기 일정</span>
+    <ol class="tl" id="tl"></ol>
+   </div>
+   <div class="rv">
+    <h3 class="t glow">Grounds</h3><span class="k">주요 장소</span>
+    <div class="places" id="places"></div>
+    <div class="sheet" style="margin-top:40px;transform:rotate(-.7deg)">
+     <h3 class="t">Others</h3><span class="k">그 밖의 사람들</span>
+     <div class="people" id="people"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <section id="rules">
+  <div class="parch" id="parch"><div class="pg"></div>
+   <div class="body">
+    <h3 class="script">The Code of Conduct</h3><span class="sub">후보생 수칙</span>
+    <ol id="rlist"></ol>
+    <div class="sign">— 원장 이멜다 크레인 —</div>
+   </div>
+  </div>
+ </section>
+
+ <div class="wide">
+  <div class="chap rv"><h2 class="script glow">Dress Code</h2><span class="sub">복장 규정</span></div>
+  <div class="dress">
+   <div class="xer rv"><img src="img/mirrors.jpg" alt="바로크 거울 속 교복 차림의 남녀 후보생"></div>
+   <div class="uni rv">
+    <h4 class="glow">Gentlemen</h4><p>검정 롱재킷과 흰 셔츠<br>검정 넥타이<br>문장 배지를 단 베레모</p>
+    <h4 class="glow">Ladies</h4><p>검정 블레이저와 흰 셔츠<br>리본 타이<br>플리츠스커트 또는 정복 바지</p>
+    <p style="color:var(--dim);font-size:15px">베레모는 공식 행사에서 반드시 쓴다. 입는 법은 사람마다 다르다. 단추를 끝까지 잠그는 사람도, 넥타이를 목에 걸쳐만 두는 사람도 있다.</p>
+   </div>
+  </div>
+ </div>
+ <footer><span class="script glow">Lux in Tenebris</span><span>어둠 속의 빛</span>ST. AUBREY'S ACADEMY — YORKSHIRE</footer>
+</section>
+
+<!-- CANDIDATES -->
+<section class="view" id="v-candidates" hidden>
+ <header class="reg rv">
+  <div class="reg-t">
+   <span class="fell it">Michaelmas Term</span>
+   <h1 class="glow">Register</h1>
+   <div class="script glow of">of Candidates</div>
+   <div class="pearl"></div>
+   <span class="k">후보생 명부</span>
+   <p>올가을, 여섯 명의 이름이 명부에 올랐다.<br>사진을 누르면 각자의 기록이 열린다.</p>
+   <span class="fell nos">No. 01 — No. 06</span>
+  </div>
+  <figure class="reg-ph"><div class="xer"><img src="img/register.jpg" alt="빗물에 젖은 돌바닥 위 후보생의 다리"></div><figcaption><span>Yorkshire, autumn</span><span>St. Aubrey's</span></figcaption></figure>
+ </header>
+ <div class="wide">
+  <div class="tiles" id="tiles"></div>
+  <div class="chap rv"><h2 class="script glow">Red Threads</h2><span class="sub">관계도</span></div>
+  <div class="rel" id="rel"></div>
+  <ul class="rlist" id="rlist2"></ul>
+ </div>
+ <footer><span class="script glow">and so, it begins</span><span>이야기는 이제 시작된다</span>ST. AUBREY'S ACADEMY — YORKSHIRE</footer>
+</section>
+
+<!-- PROFILE -->
+<section class="view" id="v-profile" hidden><div class="wide" id="pf"></div></section>
+
+<!-- MAKER -->
+<section class="view" id="v-maker" hidden>
+ <div class="wide">
+  <div class="chap"><h1 class="script glow">Card Maker</h1><span class="sub">나만의 후보생 카드</span></div>
+  <div class="mk">
+   <div class="preview"><canvas id="mkc" width="1560" height="960" aria-label="만든 후보생 카드 미리보기"></canvas></div>
+   <div>
+    <form class="form" id="form" autocomplete="off">
+     <div class="chips" id="presets" aria-label="명부 인물 불러오기"></div>
+     <label class="drop-zone" id="dz" for="file">사진을 끌어다 놓거나 눌러서 고르세요</label>
+     <input type="file" id="file" accept="image/*" hidden>
+     <label>사진 확대<input type="range" id="zoom" min="1" max="2.5" step="0.01" value="1"></label>
+     <label>사진 위치(좌우)<input type="range" id="fx" min="0" max="1" step="0.01" value="0.5"></label>
+     <label class="full">사진 위치(위아래)<input type="range" id="fy" min="0" max="1" step="0.01" value="0.15"></label>
+     <label>이름<input id="name" maxlength="12" value="엘리스 크레인"></label>
+     <label>영문 이름 (서명)<input id="en" maxlength="24" value="Alice Crane"></label>
+     <label>기숙관<select id="house"><option>Ashford</option><option>Belmont</option></select></label>
+     <label>방 또는 직책<input id="room" maxlength="10" value="4F" placeholder="예: 4F, 수석"></label>
+     <label>학년<select id="year"><option>1st</option><option>2nd</option></select></label>
+     <label>나이<input id="age" type="number" min="19" max="40" value="20" inputmode="numeric"></label>
+     <label>학부<select id="major"><option>마법학</option><option>기사학</option><option>법·정치학</option><option>약학·의학</option><option>외교·어학</option><option>고전·예술</option></select></label>
+     <label>장학생<select id="schol"><option value="">아니요</option><option value="1">예</option></select></label>
+     <label class="full">한마디<input id="quote" maxlength="34" value="문이 열렸으니, 들어가야지."></label>
+     <label>번호<input id="no" maxlength="3" value="07" inputmode="numeric"></label>
+     <label>서명 글씨체<select id="sig"><option>Mrs Saint Delafield</option><option>Corinthia</option><option>Imperial Script</option><option>Herr Von Muellerhoff</option><option>Babylonica</option><option>Ms Madi</option></select></label>
+    </form>
+    <div class="acts"><button class="main" id="save">카드 이미지 저장</button><button id="reset">처음 값으로</button></div>
+    <p class="note" id="note"></p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="카드 이미지"><div><img id="mimg" alt="만든 후보생 카드"><p>이미지를 길게 누르거나 우클릭해서 저장하세요.</p><button class="btn" id="mclose">닫기</button></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- textures ---------- */
+const svgUrl=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const tex=(w,f)=>svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${w}'><filter id='f' x='0' y='0'>${f}</filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`);
+const R=document.documentElement.style;
+R.setProperty('--fine',tex(220,"<feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/>"));
+R.setProperty('--wood',tex(360,"<feTurbulence type='fractalNoise' baseFrequency='.16 .006' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .78 0 0 0 0 .72 0 0 0 0 .62 0 0 0 .22 -.07'/>"));
+R.setProperty('--board',tex(700,"<feTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='5' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9 0 0 0 0 .86 0 0 0 0 .8 0 0 0 .07 -.01'/>"));
+R.setProperty('--paperT',tex(360,"<feTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='5' seed='3' stitchTiles='stitch' result='a'/><feColorMatrix in='a' values='0 0 0 0 .32 0 0 0 0 .26 0 0 0 0 .18 0 0 0 -.55 .3' result='m'/><feTurbulence type='fractalNoise' baseFrequency='.008 .5' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 -.5 .24'/><feMerge><feMergeNode in='m'/><feMergeNode/></feMerge>"));
+const speck=(c,seed,t)=>tex(300,`<feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='${seed}' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${c} 0 0 0 0 ${c} 0 0 0 0 ${c} 0 0 0 1 0'/><feComponentTransfer><feFuncA type='discrete' tableValues='${t}'/></feComponentTransfer>`);
+R.setProperty('--film',tex(300,"<feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='5' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='1.6' intercept='-.3'/><feFuncG type='linear' slope='1.6' intercept='-.3'/><feFuncB type='linear' slope='1.6' intercept='-.3'/><feFuncA type='linear' slope='0' intercept='1'/></feComponentTransfer>"));
+R.setProperty('--speck',speck(1,4,'0 0 0 0 0 0 0 0 0 .9'));
+R.setProperty('--speckD',speck(0,11,'0 0 0 0 0 0 0 0 0 .75'));
+const torn=top=>{let d=top?'M0 14':'M0 0';for(let x=0;x<=260;x+=6+Math.random()*8){const y=top?Math.random()*9:14-Math.random()*9;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;}d+=top?' L260 5 L260 14 Z':' L260 9 L260 0 Z';return svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='14'><path d='${d}'/></svg>`);};
+R.setProperty('--tornT',torn(1));R.setProperty('--tornB',torn(0));
+
+/* ---------- data ---------- */
+const P=[
+ {k:'ivo',no:'01',name:'이보 헤일',en:'Ivo Hale',short:'Ivo',house:'Ashford',room:'4F',year:'2nd',age:22,major:'외교·어학',schol:'',quote:'고마워하지 마. 지나가던 길이야.',enq:"Don't thank me. I was passing.",sig:'Mrs Saint Delafield',fx:.42,fy:0,zoom:1.05,
+  tag:'Ashford House 4층, 당신의 옆방. 원장이 정한 당신의 적응 담당.',bday:'2월 14일',h:'187cm',fam:'헤일 가문, 런던의 신흥 금융가. 어머니는 프랑스인, 여동생은 리나.',
+  bars:[['무심, 쿨',35],['능글맞음',25],['관찰',25],['외로움',15]],magic:'환영과 목소리 흉내 같은 잔재주.',
+  wear:'블레이저는 늘 열어 둔다. 셔츠 윗단추 두 개를 풀고 넥타이는 느슨하게 내린다. 베레모는 행사 때만 비스듬히.',
+  like:['비 오는 밤 산책','카페','남의 비밀','동생 놀리기'],hate:['지루함','정색하는 분위기','동생한테 접근하는 남자'],
+  habit:'상대를 보지 않고 말한다. 대답 대신 어깨만 으쓱한다. 담배 대신 박하사탕을 이로 깨문다. 영어에 프랑스어가 한두 마디 섞인다.',
+  call:[['Mademoiselle','처음'],['이름','조금 친해지면'],['chérie','놀릴 때'],['이름, 프랑스식으로','진심일 때']],
+  way:'관심 없는 척하는데 늘 옆에 있다. 소문은 다 그를 거치지만 어느 편도 들지 않는다. 아무도 모르게 깊어진다.',
+  irony:'모두와 친한데 아무에게도 본심을 보이지 않는다.'},
+ {k:'ambrose',no:'02',name:'앰브로즈 애시퍼드',en:'Ambrose Ashford',short:'Ambrose',house:'Ashford',room:'수석',year:'2nd',age:21,major:'법·정치학',schol:'',quote:'소등은 10시. 예외는 없어요.',enq:'Lights out at ten. No exceptions.',sig:'Herr Von Muellerhoff',fx:.5,fy:0,zoom:1.05,
+  tag:'Ashford House 수석 후보생이자 규정 집행자. 같은 4층 복도.',bday:'3월 2일',h:'186cm',fam:'애쉬포드 가문, 아카데미 이사회. 기숙관 이름이 곧 가문 이름이다.',
+  bars:[['원칙, 절제',40],['책임감',25],['냉소',20],['서툰 다정',15]],magic:'서약 마법 최강. 그가 소리 내어 정한 규칙은 실제로 문을 잠근다.',
+  wear:'블레이저는 끝까지 잠그고 좁은 넥타이는 반듯하다. 은색 수석 배지와 회중시계 체인. 밤에는 소매를 걷고 앞머리가 흐트러진다.',
+  like:['새벽 조정','도서관 창가 자리','바흐','정확한 시간','얼그레이'],hate:['지각','소란','아버지의 편지','동정받는 것'],
+  habit:'곤란하면 커프스 단추를 만진다. 대답 대신 회중시계를 본다. 라틴어 수석, 조정부 주장, 첼로를 켠다.',
+  call:[['New girl','처음'],['성','조금 친해지면'],['Trouble','놀릴 때'],['이름','진심일 때']],
+  way:'통제가 무너지는 순간을 말이 아니라 행동으로 보여 준다.',
+  irony:'여성 입소 반대 서명을 했는데, 당신 방 난방과 자물쇠를 제일 먼저 고쳐 둔다.'},
+ {k:'hal',no:'03',name:'할 모티머',en:'Henry Mortimer',short:'Hal',house:'Ashford',room:'',year:'2nd',age:21,major:'법·정치학',schol:'',quote:'이번 논점은 인정하지. 전쟁까지는 아니고.',enq:'I concede the point. Not the war.',sig:'Babylonica',fx:.5,fy:0,zoom:1.05,
+  tag:'디베이트 소사이어티 회장. 9월 공개 토론의 여성 입소 반대 측 대표.',bday:'10월 3일',h:'183cm',fam:'판사 집안, 의회 전통파.',
+  bars:[['자존심, 논리',35],['여유',25],['승부욕',20],['숨은 낭만',20]],magic:'보통. 말에 힘을 싣는 설득 계열이라 남용 금지 규정이 따로 있다.',
+  wear:'블레이저는 어깨에서 흘러내리게 걸친다. 셔츠 깃 단추는 풀고 넥타이는 풀어서 목에 걸쳐 둔다. 오른눈엔 하트 모양 검정 레이스 안대. 본인은 패션이라고 한다.',
+  like:['토론','블랙커피','옛 시집'],hate:['감정적인 반박','자기 시가 읽히는 것'],
+  habit:'밤새 토론 준비를 해서 늘 피곤하다. 펜을 돌리고, 앉으면 다리를 꼰다. 논리로 지면 깔끔하게 인정한다.',
+  call:[['My honourable opponent','처음'],['성','조금 친해지면'],['Counsel','놀릴 때'],['이름','진심일 때']],
+  way:'적으로 시작해서 인정하고, 그다음엔 이상하게 의식한다.',
+  irony:'말싸움은 천재인데 감정 앞에서는 말문이 막힌다.'},
+ {k:'raff',no:'04',name:'래프 레인',en:'Rafferty Lane',short:'Raff',house:'Ashford',room:'',year:'2nd',age:21,major:'고전·예술',schol:'1',quote:'이 집에서 제일 구린 방이네. 전망은 최고지만.',enq:"You've got the worst room in the house. Best view, though.",sig:'Ms Madi',fx:.5,fy:0,zoom:1.05,
+  tag:'고전·예술 장학생. 지붕길과 비밀 통로를 전부 안다.',bday:'11월 14일',h:'182cm',fam:'노동자 집안 출신. 요크셔 억양.',
+  bars:[['장난, 반항',35],['관찰력',25],['자존심',25],['숨은 책임감',15]],magic:'늦게 깨어난 불안정한 재능. 잠금 마법이 잘 안 걸리고, 감정이 격하면 주변 유리에 금이 간다.',
+  wear:'구겨진 블레이저에 셔츠 단추 두 개를 풀고 넥타이는 느슨하다. 베레모를 안 써서 벌점 단골.',
+  like:['지붕','비 오는 밤','마을 빵집 첫 빵','낡은 라디오'],hate:['애쉬포드 가문','복장 검사','동정'],
+  habit:'웃을 때 한쪽 입꼬리만 올라간다. 손에 늘 목탄이 묻어 있다. 규정을 어기고 담배를 피운다.',
+  call:[['Window girl','처음'],['이름 줄여서','조금 친해지면'],['Princess','놀릴 때'],['이름','진심일 때']],
+  way:'장난 뒤에 진심을 숨긴다. 위기 때만 진지해진다.',
+  irony:'규정은 다 깨면서, 당신이 규정을 어기는 건 말린다.'},
+ {k:'lina',no:'05',name:'리나 헤일',en:'Lina Hale',short:'Lina',house:'Belmont',room:'',year:'1st',age:20,major:'기사학',schol:'',quote:'우리 오빠는 무시해. 다들 그래.',enq:'Ignore my brother. Everyone else does.',sig:'Corinthia',fx:.5,fy:0,zoom:1.05,
+  tag:'첫 여성 기수, Belmont House. 이보의 여동생. 친구로 시작한다.',bday:'6월 3일',h:'174cm',fam:'헤일 가문. 어머니는 프랑스인.',
+  bars:[['자존심, 원칙',35],['승부욕',25],['무뚝뚝한 다정',25],['불안',15]],magic:'약하다. 검에 얇은 방어막을 두르는 정도.',
+  wear:'블레이저 단추를 끝까지 잠그고 넥타이는 반듯하다. 어머니 유품인 은색 다이아몬드 넥타이핀. 스커트 대신 바지.',
+  like:['새벽 훈련','블랙커피','칼 같은 약속'],hate:['오빠의 농담','특별대우','헤일가 돈 얘기'],
+  habit:'생각할 때 넥타이핀을 만진다. 지면 말없이 다시 덤빈다. 10월 펜싱 대항전에 여성 최초로 나간다.',
+  call:[['성','처음'],['이름','조금 친해지면'],['Partner','놀릴 때'],['이름, 짧게','진심일 때']],
+  way:'친구로 먼저 다가온다. 편이 되어 주다가 어느 순간 손을 놓지 않는다.',
+  irony:'특별대우는 싫다면서 오빠의 도움은 몰래 받는다.'},
+ {k:'vivian',no:'06',name:'비비안 손',en:'Vivian Thorne',short:'Vivian',house:'Ashford',room:'3F',year:'1st',age:25,major:'고전·예술',schol:'',quote:'자기야, 저런 건 겉만 번지르르한 모작이야. 눈 높여.',enq:'Darling, that one is a forgery. Raise your standards.',sig:'Imperial Script',fx:.5,fy:0,zoom:1.05,
+  tag:'첫 여성 기수의 맏언니. Ashford House 3층, 계단 옆 방.',bday:'11월 2일',h:'172cm',fam:'런던 경매회사 감정사로 일하다 원장 추천으로 늦깎이 입소.',
+  bars:[['여유, 다정',35],['장난',25],['눈썰미',25],['감춘 마음',15]],magic:'없다. 대신 물건 값과 진품을 한눈에 보는 눈썰미가 마법급이다.',
+  wear:'규정대로 입되 옷깃의 큰 검정 새틴 리본은 자기 것. 앞머리가 없어서 베레모는 늘 쓴다.',
+  like:['와인','오래된 그림','남의 연애 구경'],hate:['무례','싸구려 향수','원장 얘기'],
+  habit:'생각할 때 리본 끝을 만진다. 웃을 때 고개를 살짝 기울인다. 장난을 진지한 얼굴로 친다. 술이 세다.',
+  call:[['Darling','처음'],['이름','조금 친해지면'],['Sweetheart','놀릴 때'],['이름','진심일 때']],
+  way:'언니로 먼저 챙긴다. 어느 밤, 농담이 농담이 아니게 된다.',
+  irony:'모두의 연애를 응원하면서 자기 마음은 말하지 않는다.'}];
+const MAJ=[['I','마법학','Arcane Studies','이론, 서약, 결계.',''],['II','기사학','Chivalry','펜싱, 승마, 호위. 근위대와 경찰 특수부로 간다.','리나'],['III','법·정치학','Law and Politics','의회와 법조계로 가는 길.','앰브로즈, 할'],['IV','약학·의학','Physick','약초와 치유. 실험실 사고가 잦다.',''],['V','외교·어학','Diplomacy','교환 유학과 대사관.','이보'],['VI','고전·예술','Classics and Arts','고문서, 회화, 음악. 장학생이 많다.','래프, 비비안']];
+const TL=[['09.06','대홀 환영 연설, 오후 전공별 면담, 저녁 기숙관 임시 배정',1],['09.07','과정 시작, 첫 출석 점검, 라틴어 첫 세미나'],['09.08','첫 전공 수업, 공통 펜싱 교양'],['09.11','첫 기숙관 디너'],['09.19','기숙관 대항 럭비 개막'],['09.26','디베이트 소사이어티 공개 토론 “여성 입소는 전통을 해치는가”',1],['10.10','후원 가문 방문일'],['10.17','기사학 펜싱 대항전',1],['10.23','Half Term, 11월 1일까지 대부분 귀가'],['11.05','Bonfire Night, 황야의 모닥불과 마법 불꽃놀이'],['11.27','Winter Ball, 파트너 신청',1],['12.10','학기말 디너, 귀가']];
+const PL=[['대식당','긴 원목 테이블과 촛대'],['도서관','스테인드글라스 창가 자리, 지하 금서고'],['세미나실',''],['펜싱 홀',''],['마구간',''],['약학 실험실',''],['의무실',''],['아틀리에',''],['보트하우스',''],['종탑','출입 금지'],['황야 산책로',''],['마을','걸어서 30분, 펍과 빵집']];
+const PPL=[['Mr. Hargreaves','56','Ashford House 관리관이자 라틴어 강사. 건망증이 있고 식당 자리 배정권을 쥐고 있다.'],['Dr. Imelda Crane','60','원장. 여성 입소를 밀어붙였다. 기대만큼 압박도 크다.'],['Priya Shah','20','같은 기수 여성 후보생. 리나의 룸메이트이자 쪽지 친구, 정보통.'],['Capt. Rhys Vaughan','28','펜싱과 호위 교관. 말수가 적고 엄격하다.'],['Lucan Fairfax','22','기사학 수석, 펜싱부 주장. 리나의 라이벌.'],['Rupert Pembroke','21','반대파 후보생. 사물함과 게시판 장난의 주동자.'],['Wren Ashby','20','약학 조수. 의무실과 금서고 보조. 말수가 적다.'],['Silas Okafor','21','의무실 도우미. 밝고 수다스럽다.'],['Mrs. Doyle','60대','의무실과 세탁 담당. 모두의 엄마이자 소문의 중심.']];
+const RULES=[["I","이곳에 ‘학생’은 없다.<br>모두 ‘후보생’이라 부른다."],["II","통금은 밤 10시.<br>야간 점검 때 방에 없으면 벌점."],["III","공식 행사에는<br>반드시 베레모를 쓴다."],["IV","소리 내어 맺은 서약은 실제로 묶인다.<br>함부로 약속하지 말 것."],["V","종탑은 출입 금지.<br>이유는 묻지 않는다."],["VI","소문은 언제나<br>4층 끝 방에서 시작된다."]];
+const POS={lina:[13,26,4],ivo:[40,25,-3],ambrose:[67,25,2],vivian:[13,73,-2],you:[40,73,2],raff:[64,75,3],hal:[88,60,-4]};
+const POSM={lina:[22,11,3],vivian:[78,11,-2],ivo:[22,37.5,-3],you:[78,37.5,2],ambrose:[22,64,2],raff:[78,64,3],hal:[22,89,-3]};
+/* [a,b,label,mobile label pos,main] */
+const EDGES=[['ivo','you','',[50,44.5],1],['ivo','lina','남매',[22,24]],['vivian','lina','첫 여성 기수',[50,11]],['you','vivian','같은 기숙관',[78,24]],['ivo','ambrose','서로 비꼬는 사이',[22,51]],['ambrose','raff','절교한 옛 절친',[50,64]],['ambrose','hal','동지이자 라이벌',[22,77]]];
+const RTXT=[['이보와 당신','4층 옆방이자 당신의 적응 담당. 처음엔 Mademoiselle이라 부르며 거리를 둔다. 당신이 곤란할 때는 말없이 해결해 두고, 물으면 "지나가다가"라고만 한다.'],['이보와 리나','남매. 투닥거려도 서로 끔찍이 챙긴다. 이보는 동생에게 다가오는 남자를 단속하고, 리나는 오빠가 당신에게 치근대면 질색한다.'],['이보와 앰브로즈','같은 4층. 신흥 가문과 오래된 가문, 서로 비꼬는 사이.'],['앰브로즈와 래프','1년차 때 룸메이트이자 절친이었다. 지금은 서로 없는 사람 취급.'],['앰브로즈와 할','의회 전통파 동지. 할은 앰브로즈를 라이벌로 의식한다.'],['비비안','여성 기수의 맏언니. 리나와 당신을 동생처럼 챙긴다.'],['당신','이보의 옆방, 비비안과 같은 기숙관. 적응 담당은 이보.']];
+
+/* ---------- static renders ---------- */
+$('#rlist').innerHTML=RULES.map((r,i)=>`<li style="transition-delay:${1.6+i*.18}s"><span>${r[0]}</span><div>${r[1]}</div></li>`).join('');
+$('#majors').innerHTML=MAJ.map((m,i)=>`<div class="mj rv" style="transition-delay:${i*.08}s"><div class="n">${m[0]}</div><h4>${m[1]}</h4><div class="en">${m[2]}</div><p>${m[3]}</p>${m[4]?`<span class="who">${m[4]}</span>`:''}</div>`).join('');
+$('#tl').innerHTML=TL.map(t=>`<li class="${t[2]?'hot':''}"><time>${t[0]}</time><span>${t[2]?'<b>'+t[1]+'</b>':t[1]}</span></li>`).join('');
+$('#places').innerHTML=PL.map(p=>`<span>${p[0]}${p[1]?`<em>${p[1]}</em>`:''}</span>`).join('');
+$('#people').innerHTML=PPL.map(p=>`<div><b>${p[0]}<small>${p[1]}</small></b>${p[2]}</div>`).join('');
+$('#tiles').innerHTML=P.map((p,i)=>`<a class="tile rv" href="#${p.k}" style="--r:${[-1.5,1,-.8,1.2,-1,1.4][i]}deg;--fx:${p.fx*100}%;transition-delay:${i*.08}s"><span class="no">No. ${p.no}</span><div class="xer"><img src="img/${p.k}.jpg" alt="${p.name}"></div><div class="nm">${p.short}</div><div class="ko">${p.name}</div><div class="meta">${p.house} House, ${p.year==='1st'?'1':'2'}년차<br>${p.major}${p.schol?' 장학생':''}</div></a>`).join('');
+const relMQ=matchMedia('(max-width:600px)');
+function renderRel(){const m=relMQ.matches,PO=m?POSM:POS;let svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none">',lab='';
+ EDGES.forEach(([a,b,t,ml,main])=>{const A=PO[a],B=PO[b],L=m?ml:[(A[0]+B[0])/2,(A[1]+B[1])/2];
+  const ln=(c,w,ex='')=>`<line class="${c}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" vector-effect="non-scaling-stroke" style="stroke-width:${w}${ex}"/>`;
+  if(main){svg+=ln('mx',12)+ln('mn',4.5)+ln('st',1.5);lab+=`<span class="rl main" style="left:${L[0]}%;top:${L[1]}%"><span class="script">Next Door</span><small>옆방이자 적응 담당</small></span>`;}
+  else{svg+=ln('',2);lab+=`<span class="rl" style="left:${L[0]}%;top:${L[1]}%">${t}</span>`;}});
+ $('#rel').innerHTML=svg+'</svg>'+Object.entries(PO).map(([k,v])=>{const p=P.find(q=>q.k===k);return p?`<a class="pol${k==='ivo'?' hero':''}" href="#${k}" style="left:${v[0]}%;top:${v[1]}%;--r:${v[2]}deg"><img src="img/${k}.jpg" alt="${p.name}" style="object-position:${p.fx*100}% 15%"><span>${p.short}</span></a>`:`<div class="pol you hero" style="left:${v[0]}%;top:${v[1]}%;--r:${v[2]}deg"><div class="q">You</div><span>당신</span></div>`;}).join('')+lab;}
+renderRel();relMQ.addEventListener('change',renderRel);
+$('#rlist2').innerHTML=RTXT.map(r=>`<li><b>${r[0]}</b><br>${r[1]}</li>`).join('');
+
+/* ---------- card drawing ---------- */
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
+const imgs={};const getImg=async k=>imgs[k]||(imgs[k]=await load('img/'+k+'.jpg').catch(()=>null));
+const W=1560,H=960,INK='#2b2926',INK2='#615d57';
+let noise;
+function mkNoise(){noise=document.createElement('canvas');noise.width=noise.height=256;const x=noise.getContext('2d'),d=x.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=22;}x.putImageData(d,0,0);}
+function rr(x,X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function dots(x,x0,x1,y){x.fillStyle=INK2;for(let X=x0;X<=x1;X+=9){x.beginPath();x.arc(X,y,1.6,0,7);x.fill();}}
+function spaced(x,t,X,Y,sp,align){const w=[...t].reduce((a,c)=>a+x.measureText(c).width+sp,0)-sp;let s=align==='center'?X-w/2:align==='right'?X-w:X;for(const c of t){x.fillText(c,s,Y);s+=x.measureText(c).width+sp;}}
+function mixed(x,t,X,Y,lat,ko){let s=X;for(const part of t.split(/([가-힣·]+)/)){if(!part)continue;x.font=/[가-힣]/.test(part)?ko:lat;x.fillText(part,s,Y);s+=x.measureText(part).width;}}
+function fit(x,t,font,size,max){let s=size;do{x.font=font.replace('#',s);s-=1;}while(x.measureText(t).width>max&&s>14);}
+function draw(cv,d,img){
+ const x=cv.getContext('2d');x.clearRect(0,0,W,H);x.save();rr(x,0,0,W,H,32);x.clip();
+ x.fillStyle='#efede8';x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(noise,'repeat');x.fillRect(0,0,W,H);
+ x.textBaseline='alphabetic';
+ x.globalAlpha=.06;x.fillStyle='#000';x.font='840px "Rouge Script"';x.fillText('A',1000,760);x.globalAlpha=1;
+ const motif=(X,Y)=>{for(const [a,b] of [[0,-6],[6,0],[0,6],[-6,0]]){x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(X+a+1.5,Y+b+1.5,3,0,7);x.fill();x.fillStyle='rgba(0,0,0,.15)';x.beginPath();x.arc(X+a,Y+b,3,0,7);x.fill();}};
+ for(let X=44;X<=W-44;X+=52){motif(X,44);motif(X,H-44);}for(let Y=96;Y<=H-96;Y+=52){motif(44,Y);motif(W-44,Y);}
+ x.fillStyle=INK;x.font='30px "IM Fell English"';spaced(x,'CANDIDATE ID CARD',100,118,4,'left');
+ spaced(x,'No. '+(d.no||'00'),1460,118,3,'right');
+ x.font='84px "Rouge Script"';x.textAlign='center';x.fillText("St. Aubrey's",W/2,128);x.textAlign='left';
+ x.fillStyle=INK2;x.font='20px "IM Fell English"';spaced(x,'LUX IN TENEBRIS',W/2,170,7,'center');
+ dots(x,100,1460,200);
+ const px=88,py=232,pw=472,ph=644;x.save();rr(x,px,py,pw,ph,12);x.clip();x.fillStyle='#cfcac2';x.fillRect(px,py,pw,ph);
+ if(img){const z=d.zoom||1;const sc=Math.max(pw/img.width,ph/img.height)*z;const dw=img.width*sc,dh=img.height*sc;x.filter='contrast(1.12) brightness(1.04)';x.drawImage(img,px-(dw-pw)*(d.fx??.5),py-(dh-ph)*(d.fy??0),dw,dh);x.filter='none';}
+ else{x.fillStyle=INK2;x.font='28px "Noto Serif KR"';x.textAlign='center';x.fillText('사진',px+pw/2,py+ph/2);x.textAlign='left';}
+ x.restore();rr(x,px,py,pw,ph,12);x.strokeStyle=INK;x.lineWidth=2;x.stroke();
+ const RX=608;x.fillStyle=INK;x.font='36px "IM Fell English"';x.fillText('Name',RX,296);
+ fit(x,d.name||'','#px "Diphylleia"',68,640);x.fillText(d.name||'',RX+192,306);dots(x,RX,1460,336);
+ const rows=[['HOUSE',d.house+(d.room?' · '+d.room:'')],['YEAR',d.year+'      AGE '+(d.age||'')],['MAJOR',d.major+(d.schol?' (장학생)':'')]];
+ rows.forEach((r,i)=>{const Y=414+i*80;x.font='36px "IM Fell English"';x.fillStyle=INK;x.fillText(r[0],RX,Y);const lw=x.measureText(r[0]).width;mixed(x,r[1],RX+lw+28,Y,'36px "IM Fell English"','700 33px "Gowun Batang"');dots(x,RX,1460,Y+22);});
+ const q=d.quote?'“'+d.quote+'”':'';x.fillStyle=INK2;fit(x,q,'#px "Gowun Batang"',38,852);x.fillText(q,RX,668);
+ x.font='22px "IM Fell English"';spaced(x,'THIS CARD PROVES THAT THE BEARER IS A CANDIDATE',RX+426,748,2.5,'center');spaced(x,"OF ST. AUBREY'S ACADEMY, YORKSHIRE",RX+426,780,2.5,'center');
+ x.fillStyle=INK;fit(x,d.en||'','#px "'+d.sig+'"',92,560);x.textAlign='center';x.fillText(d.en||'',RX+426,872);x.textAlign='left';dots(x,RX+176,RX+676,892);
+ x.restore();
+}
+
+/* ---------- profile ---------- */
+async function renderProfile(k){
+ const i=P.findIndex(p=>p.k===k),p=P[i],prev=P[(i+5)%6],next=P[(i+1)%6];
+ $('#pf').innerHTML=`<div class="pf">
+  <div class="portrait"><a class="back" href="#candidates">← 후보생 명부</a>
+   <div class="ph" style="--fx:${p.fx*100}%"><div class="xer"><img id="pimg" src="img/face/${k}-1.jpg" alt="${p.name}"></div><div class="cap"><span class="script">${p.short}</span><small>No. ${p.no}</small></div></div>
+   <div class="faces" style="--fx:${p.fx*100}%">${[1,2,3,4].map(n=>`<button aria-pressed="${n===1}" data-n="${n}" aria-label="표정 ${n}"><img src="img/face/${k}-${n}.jpg" alt=""></button>`).join('')}</div></div>
+  <div>
+   <h1 class="glow">${p.en}</h1><div class="ko">${p.name}</div><div class="tag">${p.tag}</div>
+   <blockquote class="quote rv"><div class="fell">${p.enq}</div><p>${p.quote}</p></blockquote>
+   <dl class="facts rv"><div><dt>AGE</dt><dd>만 ${p.age}세, ${p.bday}</dd></div><div><dt>HEIGHT</dt><dd>${p.h}</dd></div><div><dt>YEAR</dt><dd>${p.year==='1st'?'1':'2'}년차</dd></div><div><dt>HOUSE</dt><dd>${p.house} House</dd></div><div class="w"><dt>MAJOR</dt><dd>${p.major}${p.schol?' 장학생':''}</dd></div><div class="w"><dt>FAMILY</dt><dd>${p.fam}</dd></div></dl>
+   <div class="blk bars rv"><h4>TEMPERAMENT</h4>${p.bars.map(b=>`<div class="bar"><span style="text-align:left;font-family:inherit">${b[0]}</span><i style="--w:${b[1]}%"></i><span>${b[1]}%</span></div>`).join('')}</div>
+   <div class="blk rv"><h4>MAGIC</h4><p>${p.magic}</p></div>
+   <div class="blk rv"><h4>UNIFORM</h4><p>${p.wear}</p></div>
+   <div class="blk rv"><h4>LIKES</h4><div class="chips2">${p.like.map(s=>`<span>${s}</span>`).join('')}</div></div>
+   <div class="blk rv"><h4>DISLIKES</h4><div class="chips2 no">${p.hate.map(s=>`<span>${s}</span>`).join('')}</div></div>
+   <div class="blk rv"><h4>HABITS</h4><p>${p.habit}</p></div>
+   <div class="blk rv"><h4>HOW THEY COME CLOSER</h4><p>${p.way}</p></div>
+   <div class="blk rv"><h4>CONTRADICTION</h4><p>${p.irony}</p></div>
+  </div></div>
+  <div class="pcard rv"><button class="idc" id="pidc" aria-label="${p.name} 카드 뒤집기"><div class="in3"><canvas width="${W}" height="${H}"></canvas><div class="back2"><div><div class="script glow">${p.short}</div><p>“${p.quote}”</p><div class="fell">ST. AUBREY'S No. ${p.no}</div></div></div></div></button><p class="hint">카드를 누르면 뒤집혀요.</p></div>
+  <div class="pnav"><a href="#${prev.k}">← 이전<b>${prev.short}</b></a><a href="#${next.k}">다음 →<b>${next.short}</b></a></div>`;
+ $('#pf .faces').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const im=$('#pimg');im.style.opacity=0;setTimeout(()=>{im.src=`img/face/${k}-${b.dataset.n}.jpg`;im.style.opacity=1;},180);[...b.parentNode.children].forEach(c=>c.setAttribute('aria-pressed',c===b));});
+ $('#pidc').addEventListener('click',e=>e.currentTarget.classList.toggle('flip'));
+ const im=await getImg(k);if(location.hash.slice(1)===k)draw($('#pidc canvas'),p,im);
+}
+
+/* ---------- maker ---------- */
+const F=['name','en','house','room','year','age','major','schol','quote','no','sig','zoom','fx','fy'];
+const DEF={name:'엘리스 크레인',en:'Alice Crane',house:'Ashford',room:'4F',year:'1st',age:20,major:'외교·어학',schol:'',quote:'문이 열렸으니, 들어가야지.',no:'07',sig:'Mrs Saint Delafield',zoom:1,fx:.5,fy:.15};
+let mimg=null,curK='',fontsOk=false;const mk=$('#mkc');
+const val=()=>Object.fromEntries(F.map(k=>[k,['zoom','fx','fy'].includes(k)?+$('#'+k).value:$('#'+k).value]));
+const set=o=>{for(const k of F)if(o[k]!==undefined)$('#'+k).value=o[k];};
+let raf;const redraw=()=>{if(!fontsOk)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const v=val();document.fonts.load('60px "'+v.sig+'"').then(()=>draw(mk,v,mimg));try{localStorage.setItem('sa-card',JSON.stringify({...v,k:curK}));}catch(e){}});};
+$('#form').addEventListener('input',redraw);$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#presets').innerHTML=P.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="false">${p.name}</button>`).join('');
+const press=k=>[...$('#presets').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k));
+$('#presets').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const p=P.find(q=>q.k===b.dataset.k);set({...p,fy:.05});curK=p.k;press(p.k);mimg=await getImg(p.k);redraw();});
+const useFile=f=>{if(!f||!f.type.startsWith('image/'))return;load(URL.createObjectURL(f)).then(i=>{mimg=i;curK='';$('#dz').textContent=f.name;press('');redraw();});};
+$('#file').addEventListener('change',e=>useFile(e.target.files[0]));
+const dz=$('#dz');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on');}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on');}));dz.addEventListener('drop',e=>useFile(e.dataTransfer.files[0]));
+$('#reset').addEventListener('click',()=>{set(DEF);mimg=null;curK='';press('');$('#dz').textContent='사진을 끌어다 놓거나 눌러서 고르세요';redraw();});
+let dl=null;(async()=>{try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads');}catch(e){}})();
+$('#save').addEventListener('click',()=>{mk.toBlob(async b=>{const fn='st-aubrey-card-'+($('#no').value||'00')+'.png';
+ if(dl){try{await dl.save({filename:fn,data:b});$('#note').textContent='저장했어요.';return;}catch(e){}}
+ $('#mimg').src=URL.createObjectURL(b);$('#modal').classList.add('on');$('#mclose').focus();},'image/png');});
+$('#mclose').addEventListener('click',()=>$('#modal').classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on');});
+
+/* ---------- music ---------- */
+const bgm=$('#bgm'),mus=$('#mus');let fadeT;
+const setMus=on=>{mus.classList.toggle('on',on);$('#vst').textContent=on?'NOW PLAYING':'PAUSED';mus.setAttribute('aria-pressed',on);mus.setAttribute('aria-label',on?'배경 음악 끄기':'배경 음악 켜기');try{localStorage.setItem('sa-music',on?'1':'0');}catch(e){}};
+const fade=(to,ms,after)=>{clearInterval(fadeT);const from=bgm.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);bgm.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);after&&after();}},40);};
+const play=()=>{bgm.volume=0;bgm.play().then(()=>{setMus(true);fade(.5,2500);}).catch(()=>setMus(false));};
+mus.addEventListener('click',()=>{if(bgm.paused)play();else{setMus(false);fade(0,600,()=>bgm.pause());}});
+
+/* ---------- 3D tilt ---------- */
+const fine=matchMedia('(hover:hover)').matches;
+function tilt(el,amt){if(!fine||!el)return;el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const X=(e.clientX-r.left)/r.width-.5,Y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(1000px) rotateY(${X*amt}deg) rotateX(${-Y*amt}deg)`;});el.addEventListener('pointerleave',()=>el.style.transform='');}
+tilt($('#plate'),8);tilt(mk,8);
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+const watch=v=>v.querySelectorAll('.rv,.frame,#parch,.rel').forEach(e=>{if(!e.classList.contains('in'))io.observe(e);});
+
+/* ---------- routing ---------- */
+const VIEWS=['home','world','candidates','maker'];
+function route(){
+ const h=location.hash.slice(1)||'home';const isP=P.some(p=>p.k===h);const v=isP?'profile':VIEWS.includes(h)?h:'home';
+ document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+ const cur=isP?'candidates':v;
+ document.querySelectorAll('nav .links a').forEach(a=>{if(a.dataset.v===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ if(isP)renderProfile(h).then(()=>watch($('#v-profile')));else watch($('#v-'+v));
+ if(v==='maker')redraw();
+ document.title=isP?P.find(p=>p.k===h).name+' | 세인트 오브리':'세인트 오브리 아카데미';
+}
+let inside=false;
+addEventListener('hashchange',()=>{
+ if(!inside||matchMedia('(prefers-reduced-motion:reduce)').matches){route();scrollTo(0,0);return;}
+ const c=$('#curtain');c.classList.add('shut');
+ setTimeout(()=>{route();scrollTo(0,0);setTimeout(()=>c.classList.remove('shut'),250);},600);
+});
+
+/* ---------- gate ---------- */
+const open=()=>{scrollTo(0,0);const g=$('#gate');g.classList.add('open');document.body.classList.add('opening');
+ let want=true;try{want=localStorage.getItem('sa-music')!=='0';}catch(e){}if(want)play();
+ setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('inside');g.classList.add('gone');inside=true;$('#curtain').classList.add('ready');},1700);setTimeout(()=>g.remove(),2700);};
+$('#enter').addEventListener('click',open);
+
+/* ---------- start ---------- */
+try{history.scrollRestoration='manual';}catch(e){}
+mkNoise();
+let saved=null;try{saved=JSON.parse(localStorage.getItem('sa-card')||'null');}catch(e){}
+set(saved||DEF);
+route();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('#gate').remove();document.body.classList.remove('locked');document.body.classList.add('inside');inside=true;$('#curtain').classList.add('ready');}
+document.fonts.ready.then(()=>Promise.all(['Rouge Script','IM Fell English','Diphylleia','Gowun Batang','Noto Serif KR',...new Set(P.map(p=>p.sig))].map(f=>document.fonts.load('40px "'+f+'"')).concat(document.fonts.load('700 40px "Gowun Batang"')))).then(async()=>{
+ fontsOk=true;
+ if(saved&&saved.k){curK=saved.k;press(curK);mimg=await getImg(curK);}
+ redraw();const h=location.hash.slice(1);if(P.some(p=>p.k===h))renderProfile(h);
+});
+}
+</script>
+</body>
+</html>
