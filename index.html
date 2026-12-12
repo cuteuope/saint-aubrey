@@ -31,15 +31,15 @@ a{color:inherit}
 .fell{font-family:"IM Fell English",serif}
 .ko-d{font-family:"Diphylleia",serif}
 .glow{text-shadow:0 0 14px rgba(255,255,255,.35)}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.14;mix-blend-mode:overlay;background:var(--fine)}
-.film{position:fixed;inset:-50%;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.22;mix-blend-mode:soft-light}
-.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speck) 0 0/240px;mix-blend-mode:screen;opacity:.3;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.3;mix-blend-mode:overlay;background:var(--fine)}
+.film{position:fixed;inset:0;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.5;mix-blend-mode:soft-light}
+.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speck) 0 0/240px;mix-blend-mode:screen;opacity:.6;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 #gate::after,#curtain.shut::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--film,none) 0 0/280px;mix-blend-mode:soft-light;opacity:.55}
 #gate.open::after{opacity:0;transition:opacity .6s}
-.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--film,none) 0 0/260px;mix-blend-mode:soft-light;opacity:.3;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--film,none) 0 0/260px;mix-blend-mode:soft-light;opacity:.75;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .pz-scene .nb,.pz-band p{z-index:2}
-.dust{position:fixed;inset:0;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.28;mix-blend-mode:screen}
-@media(max-width:700px){.film{display:none}.grain{inset:0}}
+.dust{position:fixed;inset:0;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.5;mix-blend-mode:screen}
+
 @keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7))}
 
@@ -215,8 +215,8 @@ body.opening .plate{animation:arrive 2.6s cubic-bezier(.3,.6,.1,1) backwards}
 .portal .lab{position:absolute;left:0;right:0;bottom:8%;text-align:center;z-index:3;text-shadow:0 2px 12px #000}
 .portal .lab .script{font-size:clamp(30px,4.4vw,54px)}
 .portal .lab small{display:block;letter-spacing:.35em;font-size:14px;color:#d8d6d0}
-@media(hover:none){.portal .door.l{transform:rotateY(-38deg)}.portal .door.r{transform:rotateY(38deg)}}
-@media(max-width:700px){.portals{grid-template-columns:1fr;max-width:380px;margin:0 auto}.portal{aspect-ratio:3/3.2}}
+@media(hover:none){.portal .door{transition-duration:1.6s}.portal.open .door.l{transform:rotateY(-80deg)}.portal.open .door.r{transform:rotateY(80deg)}}
+@media(max-width:700px){.portals{grid-template-columns:1fr;max-width:330px;margin:0 auto;gap:34px}.portal{aspect-ratio:3/4}.portal>img[src*="spire"]{transform:scale(1.3)}}
 
 /* world */
 .ledger{width:min(100%,780px);margin:clamp(40px,6vw,70px) auto 0;transform:rotate(-.6deg)}
@@ -500,11 +500,12 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
    <p class="intro">이 나라를 이끌 사람을 길러 내는 성인 엘리트 아카데미. 이곳에 ‘학생’은 없다. 들어온 사람은 모두 <b>후보생(Candidate)</b>이라 부른다.</p>
    <dl>
     <dt>FOUNDED</dt><dd>약 200년 전, 요크셔 황야 너머 외딴 언덕</dd>
-    <dt>COURSE</dt><dd>2년 기숙 과정</dd>
+    <dt>COURSE</dt><dd>4년 기숙 과정. 1년차부터 4년차까지 한 기숙관에서 함께 지낸다</dd>
     <dt>ADMISSION</dt><dd>만 19세 이상, 가문 추천과 면접</dd>
     <dt>MEMBERS</dt><dd>남성 후보생 약 300명, 올해 처음 들어온 여성 후보생 6명</dd>
     <dt>AFTER</dt><dd>수료하면 옥스브리지 특별전형, 법조계, 정계, 왕실 근위대, 대사관 추천권</dd>
     <dt>MOTTO</dt><dd>Lux in Tenebris, 어둠 속의 빛</dd>
+    <dt>ERA</dt><dd>휴대폰도 인터넷도 없던 시절. 연락은 유선전화와 우편, 음악은 라디오와 카세트로 듣는다</dd>
    </dl>
   </div>
  </div>
@@ -536,8 +537,8 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
     <p>여성 기숙관(옛 관리관 별채)은 공사가 늦어졌다. 그래서 여성 후보생 여섯 명은 남성 기숙관에 흩어져 임시로 배정됐다.</p>
     <p>반응은 사람마다 다르다. 호기심, 허세, 추파, 장난, 관심 없는 척 귀 기울이기, 불편함. 여자의 전공과 실력을 미리 재단하는 낡은 버릇도 남아 있다. 그래도 함께 지내다 보면 입소의 화제성은 잦아들고, 결국 남는 건 각자의 성격과 쌓인 관계다.</p>
     <ul class="life">
-     <li><b>연락</b>문틈 쪽지, 우편함, 게시판.</li>
-     <li><b>외출</b>허가제. 출석 확인과 야간 점검이 있다.</li>
+     <li><b>연락</b>문틈 쪽지, 우편함, 게시판. 기숙관 전화는 한 대뿐이라 급하면 마을 공중전화로 간다.</li>
+     <li><b>외출</b>허가제. 통금은 밤 10시. 출석 확인과 야간 점검이 있다.</li>
     </ul>
    </div>
    <div class="sheet tape house rv" style="transform:rotate(.8deg)">
@@ -545,8 +546,8 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
     <div class="roof"></div>
     <div class="bldg">
      <div class="fl top"><b>Roof</b><div>4층 창문에서 납판 지붕을 지나 종탑 쪽으로. 누군가의 밤길.</div></div>
-     <div class="fl"><b>4F</b><div><span class="room">앰브로즈의 방</span><span class="room pin">이보의 방</span><span class="room you">당신의 방</span><span>작은 욕실 하나, 차 탕비실</span></div></div>
-     <div class="fl"><b>3F</b><div><span>2년차 후보생 방</span><span class="room">비비안의 방</span></div></div>
+     <div class="fl"><b>4F</b><div><span class="room">앰브로즈의 방</span><span class="room pin">이보의 방</span><span class="room you">당신의 방</span><span>3·4년차 후보생 방, 수석 후보생 복도</span><span>작은 욕실 하나, 차 탕비실</span></div></div>
+     <div class="fl"><b>3F</b><div><span>2년차 후보생 방</span><span class="room">비비안의 방</span><span class="room">래프의 방</span></div></div>
      <div class="fl"><b>2F</b><div><span>1년차 후보생 방, 공동 욕실</span></div></div>
      <div class="fl"><b>1F</b><div><span>관리관 사택, 식당, 벽난로 라운지, 우편함</span></div></div>
     </div>
@@ -585,9 +586,9 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
   <div class="dress">
    <div class="xer rv"><img src="img/mirrors.jpg" alt="바로크 거울 속 교복 차림의 남녀 후보생"></div>
    <div class="uni rv">
-    <h4 class="glow">Gentlemen</h4><p>검정 롱재킷과 흰 셔츠<br>검정 넥타이<br>문장 배지를 단 베레모</p>
+    <h4 class="glow">Gentlemen</h4><p>검정 블레이저와 흰 셔츠<br>검정 넥타이<br>문장 배지를 단 베레모</p>
     <h4 class="glow">Ladies</h4><p>검정 블레이저와 흰 셔츠<br>리본 타이<br>플리츠스커트 또는 정복 바지</p>
-    <p style="color:var(--dim);font-size:15px">베레모는 공식 행사에서 반드시 쓴다. 입는 법은 사람마다 다르다. 단추를 끝까지 잠그는 사람도, 넥타이를 목에 걸쳐만 두는 사람도 있다.</p>
+    <p style="color:var(--dim);font-size:15px">베레모는 공식 행사에서 반드시 쓴다. 입는 법은 사람마다 다르다. 단추를 끝까지 잠그는 사람도, 넥타이를 목에 걸쳐만 두는 사람도 있다. 여름에는 반팔 셔츠를 입는다.</p>
    </div>
   </div>
  </div>
@@ -638,7 +639,7 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
      <label>영문 이름 (서명)<input id="en" maxlength="24" value="Alice Crane"></label>
      <label>기숙관<select id="house"><option>Ashford</option><option>Belmont</option></select></label>
      <label>방 또는 직책<input id="room" maxlength="10" value="4F" placeholder="예: 4F, 수석"></label>
-     <label>학년<select id="year"><option>1st</option><option>2nd</option></select></label>
+     <label>학년<select id="year"><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option></select></label>
      <label>나이<input id="age" type="number" min="19" max="40" value="20" inputmode="numeric"></label>
      <label>학부<select id="major"><option>마법학</option><option>기사학</option><option>법·정치학</option><option>약학·의학</option><option>외교·어학</option><option>고전·예술</option></select></label>
      <label>장학생<select id="schol"><option value="">아니요</option><option value="1">예</option></select></label>
@@ -685,8 +686,8 @@ const P=[
   call:[['Mademoiselle','처음'],['이름','조금 친해지면'],['chérie','놀릴 때'],['이름, 프랑스식으로','진심일 때']],
   way:'관심 없는 척하는데 늘 옆에 있다. 소문은 다 그를 거치지만 어느 편도 들지 않는다. 아무도 모르게 깊어진다.',
   irony:'모두와 친한데 아무에게도 본심을 보이지 않는다.'},
- {k:'ambrose',no:'02',name:'앰브로즈 애시퍼드',en:'Ambrose Ashford',short:'Ambrose',house:'Ashford',room:'수석',year:'2nd',age:21,major:'법·정치학',schol:'',quote:'소등은 10시. 예외는 없어요.',enq:'Lights out at ten. No exceptions.',sig:'Herr Von Muellerhoff',fx:.5,fy:0,zoom:1.05,
-  tag:'Ashford House 수석 후보생이자 규정 집행자. 같은 4층 복도.',bday:'3월 2일',h:'186cm',fam:'애쉬포드 가문, 아카데미 이사회. 기숙관 이름이 곧 가문 이름이다.',
+ {k:'ambrose',no:'02',name:'앰브로즈 애시퍼드',en:'Ambrose Ashford',short:'Ambrose',house:'Ashford',room:'4F 수석',year:'2nd',age:21,major:'법·정치학',schol:'',quote:'소등은 10시입니다. 예외는 없습니다.',enq:'Lights out at ten. No exceptions.',sig:'Herr Von Muellerhoff',fx:.5,fy:0,zoom:1.05,
+  tag:'2년차로는 이례적으로 Ashford House 수석 후보생이 된 규정 집행자. 같은 4층, 수석 복도.',bday:'3월 2일',h:'186cm',fam:'애쉬포드 가문, 아카데미 이사회. 기숙관 이름이 곧 가문 이름이다.',
   bars:[['원칙, 절제',40],['책임감',25],['냉소',20],['서툰 다정',15]],magic:'서약 마법 최강. 그가 소리 내어 정한 규칙은 실제로 문을 잠근다.',
   wear:'블레이저는 끝까지 잠그고 좁은 넥타이는 반듯하다. 은색 수석 배지와 회중시계 체인. 밤에는 소매를 걷고 앞머리가 흐트러진다.',
   like:['새벽 조정','도서관 창가 자리','바흐','정확한 시간','얼그레이'],hate:['지각','소란','아버지의 편지','동정받는 것'],
@@ -703,7 +704,7 @@ const P=[
   call:[['My honourable opponent','처음'],['성','조금 친해지면'],['Counsel','놀릴 때'],['이름','진심일 때']],
   way:'적으로 시작해서 인정하고, 그다음엔 이상하게 의식한다.',
   irony:'말싸움은 천재인데 감정 앞에서는 말문이 막힌다.'},
- {k:'raff',no:'04',name:'래프 레인',en:'Rafferty Lane',short:'Raff',house:'Ashford',room:'',year:'2nd',age:21,major:'고전·예술',schol:'1',quote:'이 집에서 제일 구린 방이네. 전망은 최고지만.',enq:"You've got the worst room in the house. Best view, though.",sig:'Ms Madi',fx:.5,fy:0,zoom:1.05,
+ {k:'raff',no:'04',name:'래프 레인',en:'Rafferty Lane',short:'Raff',house:'Ashford',room:'3F',year:'2nd',age:21,major:'고전·예술',schol:'1',quote:'이 집에서 제일 구린 방이네. 전망은 최고지만.',enq:"You've got the worst room in the house. Best view, though.",sig:'Ms Madi',fx:.5,fy:0,zoom:1.05,
   tag:'고전·예술 장학생. 지붕길과 비밀 통로를 전부 안다.',bday:'11월 14일',h:'182cm',fam:'노동자 집안 출신. 요크셔 억양.',
   bars:[['장난, 반항',35],['관찰력',25],['자존심',25],['숨은 책임감',15]],magic:'늦게 깨어난 불안정한 재능. 잠금 마법이 잘 안 걸리고, 감정이 격하면 주변 유리에 금이 간다.',
   wear:'구겨진 블레이저에 셔츠 단추 두 개를 풀고 넥타이는 느슨하다. 베레모를 안 써서 벌점 단골.',
@@ -731,10 +732,10 @@ const P=[
   way:'언니로 먼저 챙긴다. 어느 밤, 농담이 농담이 아니게 된다.',
   irony:'모두의 연애를 응원하면서 자기 마음은 말하지 않는다.'}];
 const MAJ=[['I','마법학','Arcane Studies','이론, 서약, 결계.',''],['II','기사학','Chivalry','펜싱, 승마, 호위. 근위대와 경찰 특수부로 간다.','리나'],['III','법·정치학','Law and Politics','의회와 법조계로 가는 길.','앰브로즈, 할'],['IV','약학·의학','Physick','약초와 치유. 실험실 사고가 잦다.',''],['V','외교·어학','Diplomacy','교환 유학과 대사관.','이보'],['VI','고전·예술','Classics and Arts','고문서, 회화, 음악. 장학생이 많다.','래프, 비비안']];
-const TL=[['09.06','대홀 환영 연설, 오후 전공별 면담, 저녁 기숙관 임시 배정',1],['09.07','과정 시작, 첫 출석 점검, 라틴어 첫 세미나'],['09.08','첫 전공 수업, 공통 펜싱 교양'],['09.11','첫 기숙관 디너'],['09.19','기숙관 대항 럭비 개막'],['09.26','디베이트 소사이어티 공개 토론 “여성 입소는 전통을 해치는가”',1],['10.10','후원 가문 방문일'],['10.17','기사학 펜싱 대항전',1],['10.23','Half Term, 11월 1일까지 대부분 귀가'],['11.05','Bonfire Night, 황야의 모닥불과 마법 불꽃놀이'],['11.27','Winter Ball, 파트너 신청',1],['12.10','학기말 디너, 귀가']];
-const PL=[['대식당','긴 원목 테이블과 촛대'],['도서관','스테인드글라스 창가 자리, 지하 금서고'],['세미나실',''],['펜싱 홀',''],['마구간',''],['약학 실험실',''],['의무실',''],['아틀리에',''],['보트하우스',''],['종탑','출입 금지'],['황야 산책로',''],['마을','걸어서 30분, 펍과 빵집']];
-const PPL=[['Mr. Hargreaves','56','Ashford House 관리관이자 라틴어 강사. 건망증이 있고 식당 자리 배정권을 쥐고 있다.'],['Dr. Imelda Crane','60','원장. 여성 입소를 밀어붙였다. 기대만큼 압박도 크다.'],['Priya Shah','20','같은 기수 여성 후보생. 리나의 룸메이트이자 쪽지 친구, 정보통.'],['Capt. Rhys Vaughan','28','펜싱과 호위 교관. 말수가 적고 엄격하다.'],['Lucan Fairfax','22','기사학 수석, 펜싱부 주장. 리나의 라이벌.'],['Rupert Pembroke','21','반대파 후보생. 사물함과 게시판 장난의 주동자.'],['Wren Ashby','20','약학 조수. 의무실과 금서고 보조. 말수가 적다.'],['Silas Okafor','21','의무실 도우미. 밝고 수다스럽다.'],['Mrs. Doyle','60대','의무실과 세탁 담당. 모두의 엄마이자 소문의 중심.']];
-const RULES=[["I","이곳에 ‘학생’은 없다.<br>모두 ‘후보생’이라 부른다."],["II","통금은 밤 10시.<br>야간 점검 때 방에 없으면 벌점."],["III","공식 행사에는<br>반드시 베레모를 쓴다."],["IV","소리 내어 맺은 서약은 실제로 묶인다.<br>함부로 약속하지 말 것."],["V","종탑은 출입 금지.<br>이유는 묻지 않는다."],["VI","소문은 언제나<br>4층 끝 방에서 시작된다."]];
+const TL=[['09.06','대홀 환영 연설, 오후 전공별 면담, 일정이 끝나면 기숙관 임시 배정',1],['09.07','과정 시작, 첫 출석 점검, 라틴어 첫 세미나'],['09.08','첫 전공 수업, 공통 펜싱 교양'],['09.11','기숙관 디너, 여성 후보생 정식 인사'],['09.19','기숙관 대항 럭비 개막'],['09.26','디베이트 소사이어티 공개 토론 “여성 입소는 전통을 해치는가”',1],['10.10','후원 가문 방문일. 앰브로즈의 아버지가 온다'],['10.17','기사학 펜싱 대항전',1],['10.23','Half Term, 11월 1일까지 대부분 귀가'],['11.05','Bonfire Night, 황야의 모닥불과 마법 불꽃놀이'],['11.08','Remembrance 추모식'],['11.27','Winter Ball, 파트너 신청',1],['12.10','학기말 귀가, 여성 기숙관 완공 발표']];
+const PL=[['대식당','긴 원목 테이블과 촛대'],['도서관','스테인드글라스 창가 자리, 지하 금서고'],['세미나실',''],['펜싱 홀',''],['마구간',''],['약학 실험실',''],['의무실',''],['아틀리에',''],['보트하우스',''],['종탑','출입 금지'],['황야 산책로',''],['마을','버스로 30분, 펍과 빵집']];
+const PPL=[['Mr. Hargreaves','56','Ashford House 관리관이자 라틴어 강사. 다들 관리인이라고도 부른다. 건망증이 있고 식당 자리 배정권을 쥐고 있다. 당신에게 친절하다.'],['Dr. Imelda Crane','60','원장. 여성 입소를 밀어붙였다. 기대만큼 압박도 크다.'],['Priya Shah','20','같은 기수 여성 후보생, Belmont House. 리나의 룸메이트. 입소일에 처음 만난 동기로, 눈치가 빠르고 궁금한 게 많다.'],['Capt. Rhys Vaughan','28','펜싱과 호위 교관. 말수가 적고 엄격하다.'],['Lucan Fairfax','22','기사학 수석, 펜싱부 주장. 리나의 라이벌.'],['Rupert Pembroke','21','반대파 후보생. 앰브로즈를 동지로 여긴다. 사물함과 게시판 장난의 주동자.'],['Wren Ashby','20','약학 조수. 의무실과 금서고 보조. 말수가 적다.'],['Silas Okafor','21','의무실 도우미. 밝고 수다스럽다.'],['Mrs. Doyle','60대','의무실과 세탁 담당. 모두의 엄마이자 소문의 중심.']];
+const RULES=[["I","이곳에 ‘학생’은 없다.<br>모두 ‘후보생’이라 부른다."],["II","통금은 밤 10시.<br>야간 점검 때 방에 없으면 벌점."],["III","공식 행사에는<br>반드시 베레모를 쓴다."],["IV","소리 내어 맺은 서약은 실제로 묶인다.<br>함부로 약속하지 말 것."],["V","종탑은 출입 금지.<br>이유는 묻지 않는다."],["VI","소문은 언제나<br>4층 복도를 거쳐 간다."]];
 const POS={lina:[13,26,4],ivo:[40,25,-3],ambrose:[67,25,2],vivian:[13,73,-2],you:[40,73,2],raff:[64,75,3],hal:[88,60,-4]};
 const POSM={lina:[22,11,3],vivian:[78,11,-2],ivo:[22,37.5,-3],you:[78,37.5,2],ambrose:[22,64,2],raff:[78,71,3],hal:[22,89,-3]};
 /* [a,b,label,mobile label pos,main] */
@@ -747,7 +748,7 @@ $('#majors').innerHTML=MAJ.map((m,i)=>`<div class="mj rv" style="transition-dela
 $('#tl').innerHTML=TL.map(t=>`<li class="${t[2]?'hot':''}"><time>${t[0]}</time><span>${t[2]?'<b>'+t[1]+'</b>':t[1]}</span></li>`).join('');
 $('#places').innerHTML=PL.map(p=>`<span>${p[0]}${p[1]?`<em>${p[1]}</em>`:''}</span>`).join('');
 $('#people').innerHTML=PPL.map(p=>`<div><b>${p[0]}<small>${p[1]}</small></b>${p[2]}</div>`).join('');
-$('#tiles').innerHTML=P.map((p,i)=>`<a class="tile rv" href="#${p.k}" style="--r:${[-1.5,1,-.8,1.2,-1,1.4][i]}deg;--fx:${p.fx*100}%;transition-delay:${i*.08}s"><span class="no">No. ${p.no}</span><div class="xer"><img src="img/${p.k}.jpg" alt="${p.name}"></div><div class="nm">${p.short}</div><div class="ko">${p.name}</div><div class="meta">${p.house} House, ${p.year==='1st'?'1':'2'}년차<br>${p.major}${p.schol?' 장학생':''}</div></a>`).join('');
+$('#tiles').innerHTML=P.map((p,i)=>`<a class="tile rv" href="#${p.k}" style="--r:${[-1.5,1,-.8,1.2,-1,1.4][i]}deg;--fx:${p.fx*100}%;transition-delay:${i*.08}s"><span class="no">No. ${p.no}</span><div class="xer"><img src="img/${p.k}.jpg" alt="${p.name}"></div><div class="nm">${p.short}</div><div class="ko">${p.name}</div><div class="meta">${p.house} House, ${parseInt(p.year)}년차<br>${p.major}${p.schol?' 장학생':''}</div></a>`).join('');
 const relMQ=matchMedia('(max-width:600px)');
 function renderRel(){const m=relMQ.matches,PO=m?POSM:POS,asp=m?5/3:11/16;let svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none">',lab='';
  EDGES.forEach(([a,b,t,ml,main])=>{const A=PO[a],B=PO[b];
@@ -791,7 +792,7 @@ function draw(cv,d,img){
  x.restore();rr(x,px,py,pw,ph,12);x.strokeStyle=INK;x.lineWidth=2;x.stroke();
  const RX=608;x.fillStyle=INK;x.font='36px "IM Fell English"';x.fillText('Name',RX,296);
  fit(x,d.name||'','#px "Diphylleia"',68,640);x.fillText(d.name||'',RX+192,306);dots(x,RX,1460,336);
- const rows=[['HOUSE',d.house+(d.room?' · '+d.room:'')],['YEAR',d.year+'      AGE '+(d.age||'')],['MAJOR',d.major+(d.schol?' (장학생)':'')]];
+ const rows=[['HOUSE',d.house+(d.room?', '+d.room:'')],['YEAR',d.year+'      AGE '+(d.age||'')],['MAJOR',d.major+(d.schol?' (장학생)':'')]];
  rows.forEach((r,i)=>{const Y=414+i*80;x.font='36px "IM Fell English"';x.fillStyle=INK;x.fillText(r[0],RX,Y);const lw=x.measureText(r[0]).width;mixed(x,r[1],RX+lw+28,Y,'36px "IM Fell English"','700 33px "Gowun Batang"');dots(x,RX,1460,Y+22);});
  const q=d.quote?'“'+d.quote+'”':'';x.fillStyle=INK2;fit(x,q,'#px "Gowun Batang"',38,852);x.fillText(q,RX,668);
  x.font='22px "IM Fell English"';spaced(x,'THIS CARD PROVES THAT THE BEARER IS A CANDIDATE',RX+426,748,2.5,'center');spaced(x,"OF ST. AUBREY'S ACADEMY, YORKSHIRE",RX+426,780,2.5,'center');
@@ -809,7 +810,7 @@ async function renderProfile(k){
   <div>
    <h1 class="glow">${p.en}</h1><div class="ko">${p.name}</div><div class="tag">${p.tag}</div>
    <blockquote class="quote rv"><div class="fell">${p.enq}</div><p>${p.quote}</p></blockquote>
-   <dl class="facts rv"><div><dt>AGE</dt><dd>만 ${p.age}세, ${p.bday}</dd></div><div><dt>HEIGHT</dt><dd>${p.h}</dd></div><div><dt>YEAR</dt><dd>${p.year==='1st'?'1':'2'}년차</dd></div><div><dt>HOUSE</dt><dd>${p.house} House</dd></div><div class="w"><dt>MAJOR</dt><dd>${p.major}${p.schol?' 장학생':''}</dd></div><div class="w"><dt>FAMILY</dt><dd>${p.fam}</dd></div></dl>
+   <dl class="facts rv"><div><dt>AGE</dt><dd>만 ${p.age}세, ${p.bday}</dd></div><div><dt>HEIGHT</dt><dd>${p.h}</dd></div><div><dt>YEAR</dt><dd>${parseInt(p.year)}년차</dd></div><div><dt>HOUSE</dt><dd>${p.house} House</dd></div><div class="w"><dt>MAJOR</dt><dd>${p.major}${p.schol?' 장학생':''}</dd></div><div class="w"><dt>FAMILY</dt><dd>${p.fam}</dd></div></dl>
    <div class="blk bars rv"><h4>TEMPERAMENT</h4>${p.bars.map(b=>`<div class="bar"><span style="text-align:left;font-family:inherit">${b[0]}</span><i style="--w:${b[1]}%"></i><span>${b[1]}%</span></div>`).join('')}</div>
    <div class="blk rv"><h4>MAGIC</h4><p>${p.magic}</p></div>
    <div class="blk rv"><h4>UNIFORM</h4><p>${p.wear}</p></div>
@@ -861,6 +862,7 @@ function tilt(el,amt){if(!fine||!el)return;el.addEventListener('pointermove',e=>
 tilt($('#plate'),8);tilt(mk,8);
 
 /* ---------- reveal ---------- */
+const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('open'),350);pio.unobserve(e.target);}}),{threshold:.6});document.querySelectorAll('.portal').forEach(el=>pio.observe(el));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 const watch=v=>v.querySelectorAll('.rv,.frame,#parch,.rel').forEach(e=>{if(!e.classList.contains('in'))io.observe(e);});
 
@@ -891,7 +893,7 @@ $('#enter').addEventListener('click',open);
 /* ---------- start ---------- */
 try{history.scrollRestoration='manual';}catch(e){}
 mkNoise();
-let saved=null;try{saved=JSON.parse(localStorage.getItem('sa-card')||'null');}catch(e){}
+let saved=null;try{saved=JSON.parse((localStorage.getItem('sa-card')||'null').replace(/헤일/g,'베인').replace(/Hale/g,'Vane'));}catch(e){}
 set(saved||DEF);
 route();
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('#gate').remove();document.body.classList.remove('locked');document.body.classList.add('inside');inside=true;$('#curtain').classList.add('ready');}
