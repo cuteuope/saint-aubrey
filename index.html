@@ -32,13 +32,13 @@ a{color:inherit}
 .ko-d{font-family:"Diphylleia",serif}
 .glow{text-shadow:0 0 14px rgba(255,255,255,.35)}
 .grain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60;opacity:.2;mix-blend-mode:overlay;background:var(--fine)}
-.film{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.32;mix-blend-mode:soft-light}
+.film{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.22;mix-blend-mode:soft-light}
 .pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speckB,var(--speck)) 0 0/1024px;mix-blend-mode:screen;opacity:0;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 #gate::after,#curtain.shut::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--filmB,var(--film)) 0 0/1024px;mix-blend-mode:soft-light;opacity:.55}
 #gate.open::after{opacity:0;transition:opacity .6s}
-.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--filmB,var(--film)) 0 0/1024px;mix-blend-mode:soft-light;opacity:.25;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--filmB,var(--film)) 0 0/1024px;mix-blend-mode:soft-light;opacity:.1;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .pz-scene .nb,.pz-band p{z-index:2}
-.dust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.3;mix-blend-mode:screen}
+.dust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.18;mix-blend-mode:screen}
 
 @keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7))}
@@ -49,8 +49,8 @@ a{color:inherit}
 .sheet::after{content:"";position:absolute;inset:0;background:var(--speckD) 0 0/300px;opacity:.55;mix-blend-mode:multiply;pointer-events:none}
 .tape::before{content:"";position:absolute;z-index:3;top:14px;left:50%;width:130px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(170,160,135,.45);box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .xer{position:relative;overflow:hidden;background:#111}
-.xer::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--speck) 0 0/260px,radial-gradient(130% 100% at 50% 45%,transparent 50%,rgba(0,0,0,.6));mix-blend-mode:screen;opacity:.8}
-.xer::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speckD) 0 0/220px;mix-blend-mode:multiply;opacity:.7}
+.xer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.35));opacity:1}
+.xer::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speckD) 0 0/220px;mix-blend-mode:multiply;opacity:.15}
 
 /* gate and curtain */
 #gate{position:fixed;inset:0;z-index:100;perspective:1400px;display:grid;place-items:center;overflow:hidden}
