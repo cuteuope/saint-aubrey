@@ -434,40 +434,42 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.frame img{clip-path:none;transform:none}.rv{opacity:1;transform:none}.rel line{stroke-dashoffset:0}}
 
 /* ---------- song ---------- */
-.song-hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(36px,6vw,80px);align-items:center;max-width:900px;margin:0 auto;padding-top:clamp(110px,14vw,160px)}
-.bigrec{position:relative;width:clamp(220px,28vw,320px);aspect-ratio:1}
-.bigrec .disc{box-shadow:0 30px 60px rgba(0,0,0,.85),inset 0 0 0 1px #3a3a3a;animation-duration:5s}
+.song-wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;max-width:1060px;margin:0 auto;padding-top:clamp(88px,9vw,104px);padding-bottom:36px;min-height:100vh;min-height:100svh;box-sizing:border-box}
+.song-hero{text-align:center}
+.bigrec{position:relative;width:clamp(170px,20vw,230px);aspect-ratio:1;margin:0 auto 18px}
+.bigrec .disc{box-shadow:0 24px 50px rgba(0,0,0,.85),inset 0 0 0 1px #3a3a3a;animation-duration:5s}
 .bigrec .disc i{width:36%;height:36%;display:grid;place-items:center}
 .bigrec .disc i::before{position:absolute;inset:0;margin:auto;width:36%;height:36%}
-.bigrec .disc b{position:relative;z-index:1;font:400 clamp(15px,1.9vw,21px) "Rouge Script",cursive;color:#f3dede;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.bigrec .disc b{position:relative;z-index:1;font:400 clamp(13px,1.4vw,16px) "Rouge Script",cursive;color:#f3dede;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .bigrec .arm{width:4px;height:40%;top:2%;right:-2%;transform:rotate(-34deg)}
 .bigrec.on .disc{animation-play-state:running}.bigrec.on .arm{transform:rotate(4deg)}
-.sinfo .fell.it{font-style:italic;color:var(--dim);letter-spacing:.2em}
-.sinfo h1{margin:4px 0 0;font-size:clamp(58px,9vw,96px)}
-.sinfo .sub{display:block;color:var(--dim);letter-spacing:.4em;font-size:14px;margin:6px 0 26px}
-.sctl{display:flex;align-items:center;gap:16px}
-.splay{flex:none;width:58px;height:58px;border-radius:50%;border:1px solid rgba(236,235,231,.5);background:rgba(236,235,231,.06);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.sinfo .fell.it{font-style:italic;color:var(--dim);letter-spacing:.2em;font-size:14px}
+.sinfo h1{margin:0;font-size:clamp(50px,6vw,72px)}
+.sinfo .sub{display:block;color:var(--dim);letter-spacing:.4em;font-size:13px;margin:2px 0 16px}
+.sctl{display:flex;align-items:center;gap:14px;text-align:left}
+.splay{flex:none;width:50px;height:50px;border-radius:50%;border:1px solid rgba(236,235,231,.5);background:rgba(236,235,231,.06);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s}
 .splay:hover,.splay:focus-visible{background:rgba(236,235,231,.16)}
-.splay svg{width:20px;height:20px;fill:currentColor}
+.splay svg{width:18px;height:18px;fill:currentColor}
 .sbar{flex:1;min-width:0}
 .sbar input{width:100%;accent-color:#d9d6cf;margin:0}
-.sbar .tm{display:flex;justify-content:space-between;font:14px "IM Fell English",serif;color:var(--dim);margin-top:2px}
-.sdl{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.15em;padding:10px 20px 10px 18px;border:1px solid rgba(236,235,231,.35);outline:1px solid rgba(236,235,231,.12);outline-offset:-5px}
+.sbar .tm{display:flex;justify-content:space-between;font:13px "IM Fell English",serif;color:var(--dim)}
+.sdl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.12em;padding:8px 16px 8px 14px;border:1px solid rgba(236,235,231,.35);outline:1px solid rgba(236,235,231,.12);outline-offset:-5px}
 .sdl:hover,.sdl:focus-visible{background:rgba(236,235,231,.08)}
-.sdl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
-.lyr{max-width:680px;margin:0 auto;padding:clamp(50px,8vw,90px) 0 26vh;text-align:center}
-.lyr .orn{display:block;color:var(--dim);letter-spacing:.6em;margin-bottom:34px;font-size:14px}
-.ln{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:9px 0;opacity:.85;transition:opacity .6s,transform .6s}
-.ln .en{display:block;font:clamp(23px,3.4vw,31px)/1.25 "IM Fell English",serif}
+.sdl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lyr{position:relative;height:min(74vh,620px);overflow-y:auto;scrollbar-width:none;text-align:center;padding:0 10px;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);overscroll-behavior:contain}
+.lyr::-webkit-scrollbar{display:none}
+.lyr::before,.lyr::after{content:"";display:block;height:calc(50% - 30px)}
+.ln{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px 0;opacity:.8;transition:opacity .6s,transform .6s}
+.ln .en{display:block;font:clamp(19px,2.2vw,24px)/1.2 "IM Fell English",serif}
 .ln.ch .en{font-style:italic}
-.ln .ko{display:block;font-size:15px;color:var(--dim);margin-top:5px;letter-spacing:.04em}
-.lyr.live .ln{opacity:.32}.lyr.live .ln.past{opacity:.5}.lyr.live .ln.on{opacity:1}
-.ln.on{opacity:1;transform:scale(1.05)}
+.ln .ko{display:block;font-size:13px;color:var(--dim);margin-top:1px;letter-spacing:.04em}
+.lyr.live .ln{opacity:.3}.lyr.live .ln.past{opacity:.45}.lyr.live .ln.on{opacity:1}
+.ln.on{transform:scale(1.06)}
 .ln.on .en{text-shadow:0 0 18px rgba(255,255,255,.45)}
 .lyr .ln:hover{opacity:1}
-.lgap{height:38px}
+.lgap{height:16px}
 .vtag small.lyric{letter-spacing:.04em;font-style:italic;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:700px){.song-hero{grid-template-columns:1fr;justify-items:center;text-align:center}.sctl{justify-content:center}.sinfo{width:100%}}
+@media(max-width:760px){.song-wrap{grid-template-columns:1fr;gap:10px;padding-top:76px;padding-bottom:20px;min-height:0}.song-hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:left}.bigrec{width:96px;margin:0}.bigrec .disc b{font-size:9px}.sinfo h1{font-size:40px}.sinfo .sub{margin-bottom:10px;letter-spacing:.25em}.sinfo .fell.it{display:none}.sdl{margin-top:10px;font-size:13px;padding:6px 12px}.lyr{height:56vh;height:56svh}}
 </style>
 </head>
 <body class="locked">
@@ -657,7 +659,7 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
 
 <!-- SONG -->
 <section class="view" id="v-song" hidden>
- <div class="wide">
+ <div class="wide song-wrap">
   <div class="song-hero rv">
    <div class="bigrec" id="bigrec"><span class="disc"><i><b>St. Aubrey's</b></i></span><span class="arm"></span></div>
    <div class="sinfo">
@@ -671,9 +673,8 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
     <a class="sdl" href="audio/velvet-curfew.mp3" download="Velvet Curfew - St. Aubrey's.mp3"><svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>노래 받기 (mp3)</a>
    </div>
   </div>
-  <div class="lyr" id="lyr"><span class="orn">⸻ LYRICS ⸻</span></div>
+  <div class="lyr" id="lyr"></div>
  </div>
- <footer><span class="script glow">Leave me a light</span><span>불 하나 켜 둬</span>ST. AUBREY'S ACADEMY — YORKSHIRE</footer>
 </section>
 
 <!-- PROFILE -->
@@ -921,13 +922,13 @@ const lyr=$('#lyr'),LN=[];
 LY.forEach(l=>{if(!l){lyr.insertAdjacentHTML('beforeend','<div class="lgap"></div>');return;}const b=document.createElement('button');b.className='ln'+(l[3]?' ch':'');b.innerHTML=`<span class="en">${l[1]}</span><span class="ko">${l[2]}</span>`;b.addEventListener('click',()=>{bgm.currentTime=Math.max(0,l[0]-.2);if(bgm.paused)play();});lyr.appendChild(b);LN.push([l[0],b,l[1]]);});
 const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
 let curL=-1,userScroll=0,seeking=false;
-addEventListener('wheel',()=>userScroll=Date.now(),{passive:true});addEventListener('touchmove',()=>userScroll=Date.now(),{passive:true});
+lyr.addEventListener('wheel',()=>userScroll=Date.now(),{passive:true});lyr.addEventListener('touchmove',()=>userScroll=Date.now(),{passive:true});
 function lyricTick(){
  const t=bgm.currentTime;let k=-1;for(let i=0;i<LN.length;i++){if(t>=LN[i][0]-.25)k=i;else break;}
  if(k>=0&&t>LN[k][0]+9&&(k===LN.length-1||LN[k+1][0]-LN[k][0]>12))k=-1;
  if(k!==curL){curL=k;LN.forEach((l,i)=>{l[1].classList.toggle('on',i===k);l[1].classList.toggle('past',k>=0&&i<k);});
   const vs=$('#vst');if(!bgm.paused){if(k>=0){vs.textContent=LN[k][2];vs.classList.add('lyric');}else{vs.textContent='NOW PLAYING';vs.classList.remove('lyric');}}
-  if(k>=0&&!$('#v-song').hidden&&Date.now()-userScroll>3000)LN[k][1].scrollIntoView({block:'center',behavior:'smooth'});}
+  if(k>=0&&!$('#v-song').hidden&&Date.now()-userScroll>2500){const el=LN[k][1];lyr.scrollTo({top:el.offsetTop-lyr.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});}}
  if(!seeking){$('#sseek').value=t;}$('#scur').textContent=fmt(t);
 }
 const tickLoop=()=>{lyricTick();if(!bgm.paused)requestAnimationFrame(tickLoop);};
