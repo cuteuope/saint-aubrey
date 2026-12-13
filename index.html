@@ -31,14 +31,14 @@ a{color:inherit}
 .fell{font-family:"IM Fell English",serif}
 .ko-d{font-family:"Diphylleia",serif}
 .glow{text-shadow:0 0 14px rgba(255,255,255,.35)}
-.grain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60;opacity:.3;mix-blend-mode:overlay;background:var(--fine)}
-.film{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.5;mix-blend-mode:soft-light}
-.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speckB,var(--speck)) 0 0/1024px;mix-blend-mode:screen;opacity:.6;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.grain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60;opacity:.2;mix-blend-mode:overlay;background:var(--fine)}
+.film{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.32;mix-blend-mode:soft-light}
+.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speckB,var(--speck)) 0 0/1024px;mix-blend-mode:screen;opacity:0;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 #gate::after,#curtain.shut::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--filmB,var(--film)) 0 0/1024px;mix-blend-mode:soft-light;opacity:.55}
 #gate.open::after{opacity:0;transition:opacity .6s}
-.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--filmB,var(--film)) 0 0/1024px;mix-blend-mode:soft-light;opacity:.75;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--filmB,var(--film)) 0 0/1024px;mix-blend-mode:soft-light;opacity:.25;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .pz-scene .nb,.pz-band p{z-index:2}
-.dust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.5;mix-blend-mode:screen}
+.dust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.3;mix-blend-mode:screen}
 
 @keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7))}
@@ -747,7 +747,7 @@ const B=1024;
 R.setProperty('--filmB',`url(${cnv(B,B,filmFn).toDataURL('image/jpeg',.7)})`);
 R.setProperty('--speckB',`url(${cnv(B,B,speckFn(255,700)).toDataURL()})`);
 const fixedNoise=()=>{const w=Math.min(2600,Math.max(screen.width||0,innerWidth)),h=Math.min(2600,Math.max(screen.height||0,innerHeight));
- [['.grain',grainFn],['.film',filmFn],['.dust',speckFn(255,1600)]].forEach(([sel,fn])=>{const el=document.querySelector(sel);if(!el)return;const old=el.querySelector('canvas');if(old&&old.width>=w&&old.height>=h)return;const c=cnv(w,h,fn);c.style.cssText='display:block;width:'+w+'px;height:'+h+'px';el.style.background='none';el.replaceChildren(c);});};
+ [['.grain',grainFn],['.film',filmFn],['.dust',speckFn(255,3200)]].forEach(([sel,fn])=>{const el=document.querySelector(sel);if(!el)return;const old=el.querySelector('canvas');if(old&&old.width>=w&&old.height>=h)return;const c=cnv(w,h,fn);c.style.cssText='display:block;width:'+w+'px;height:'+h+'px';el.style.background='none';el.replaceChildren(c);});};
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',fixedNoise);else fixedNoise();
 let nzT;addEventListener('resize',()=>{clearTimeout(nzT);nzT=setTimeout(fixedNoise,400);});
 const torn=top=>{let d=top?'M0 14':'M0 0';for(let x=0;x<=260;x+=6+Math.random()*8){const y=top?Math.random()*9:14-Math.random()*9;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;}d+=top?' L260 5 L260 14 Z':' L260 9 L260 0 Z';return svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='14'><path d='${d}'/></svg>`);};
