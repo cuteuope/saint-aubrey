@@ -31,14 +31,14 @@ a{color:inherit}
 .fell{font-family:"IM Fell English",serif}
 .ko-d{font-family:"Diphylleia",serif}
 .glow{text-shadow:0 0 14px rgba(255,255,255,.35)}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.3;mix-blend-mode:overlay;background:var(--fine)}
-.film{position:fixed;inset:0;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.5;mix-blend-mode:soft-light}
-.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speck) 0 0/240px;mix-blend-mode:screen;opacity:.6;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-#gate::after,#curtain.shut::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--film,none) 0 0/280px;mix-blend-mode:soft-light;opacity:.55}
+.grain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60;opacity:.3;mix-blend-mode:overlay;background:var(--fine)}
+.film{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:59;background:var(--film,none) 0 0/300px;opacity:.5;mix-blend-mode:soft-light}
+.pz-band::before,.pz-scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--speckB,var(--speck)) 0 0/1024px;mix-blend-mode:screen;opacity:.6;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+#gate::after,#curtain.shut::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--filmB,var(--film)) 0 0/1024px;mix-blend-mode:soft-light;opacity:.55}
 #gate.open::after{opacity:0;transition:opacity .6s}
-.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--film,none) 0 0/260px;mix-blend-mode:soft-light;opacity:.75;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.pz-band::after,.pz-scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--filmB,var(--film)) 0 0/1024px;mix-blend-mode:soft-light;opacity:.75;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .pz-scene .nb,.pz-band p{z-index:2}
-.dust{position:fixed;inset:0;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.5;mix-blend-mode:screen}
+.dust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:61;background:var(--speck) 0 0/420px;opacity:.5;mix-blend-mode:screen}
 
 @keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7))}
@@ -434,42 +434,51 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.frame img{clip-path:none;transform:none}.rv{opacity:1;transform:none}.rel line{stroke-dashoffset:0}}
 
 /* ---------- song ---------- */
-.song-wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;max-width:1060px;margin:0 auto;padding-top:clamp(88px,9vw,104px);padding-bottom:36px;min-height:100vh;min-height:100svh;box-sizing:border-box}
-.song-hero{text-align:center}
-.bigrec{position:relative;width:clamp(170px,20vw,230px);aspect-ratio:1;margin:0 auto 18px}
-.bigrec .disc{box-shadow:0 24px 50px rgba(0,0,0,.85),inset 0 0 0 1px #3a3a3a;animation-duration:5s}
-.bigrec .disc i{width:36%;height:36%;display:grid;place-items:center}
-.bigrec .disc i::before{position:absolute;inset:0;margin:auto;width:36%;height:36%}
-.bigrec .disc b{position:relative;z-index:1;font:400 clamp(13px,1.4vw,16px) "Rouge Script",cursive;color:#f3dede;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.bigrec .arm{width:4px;height:40%;top:2%;right:-2%;transform:rotate(-34deg)}
-.bigrec.on .disc{animation-play-state:running}.bigrec.on .arm{transform:rotate(4deg)}
-.sinfo .fell.it{font-style:italic;color:var(--dim);letter-spacing:.2em;font-size:14px}
-.sinfo h1{margin:0;font-size:clamp(50px,6vw,72px)}
-.sinfo .sub{display:block;color:var(--dim);letter-spacing:.4em;font-size:13px;margin:2px 0 16px}
-.sctl{display:flex;align-items:center;gap:14px;text-align:left}
-.splay{flex:none;width:50px;height:50px;border-radius:50%;border:1px solid rgba(236,235,231,.5);background:rgba(236,235,231,.06);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s}
-.splay:hover,.splay:focus-visible{background:rgba(236,235,231,.16)}
-.splay svg{width:18px;height:18px;fill:currentColor}
-.sbar{flex:1;min-width:0}
-.sbar input{width:100%;accent-color:#d9d6cf;margin:0}
-.sbar .tm{display:flex;justify-content:space-between;font:13px "IM Fell English",serif;color:var(--dim)}
-.sdl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.12em;padding:8px 16px 8px 14px;border:1px solid rgba(236,235,231,.35);outline:1px solid rgba(236,235,231,.12);outline-offset:-5px}
-.sdl:hover,.sdl:focus-visible{background:rgba(236,235,231,.08)}
-.sdl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
-.lyr{position:relative;height:min(74vh,620px);overflow-y:auto;scrollbar-width:none;text-align:center;padding:0 10px;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);overscroll-behavior:contain}
+.song-wrap{display:flex;flex-direction:column;max-width:880px;margin:0 auto;padding-top:clamp(70px,8vw,84px);padding-bottom:96px;height:100vh;height:100svh;box-sizing:border-box}
+.lyr{position:relative;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;text-align:center;padding:0 10px;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);overscroll-behavior:contain}
 .lyr::-webkit-scrollbar{display:none}
 .lyr::before,.lyr::after{content:"";display:block;height:calc(50% - 30px)}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:14px max(3vw,16px) calc(12px + env(safe-area-inset-bottom));background:rgba(14,13,12,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -10px 30px rgba(0,0,0,.6)}
+.pbar .seek{position:absolute;left:0;right:0;top:-7px;width:100%;margin:0;height:14px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.pbar .seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#d9d6cf var(--p,0%),rgba(236,235,231,.18) var(--p,0%))}
+.pbar .seek::-moz-range-track{height:3px;background:linear-gradient(90deg,#d9d6cf var(--p,0%),rgba(236,235,231,.18) var(--p,0%))}
+.pbar .seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#ecebe7;margin-top:-4.5px;opacity:0;transition:opacity .2s}
+.pbar .seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#ecebe7}
+.pbar:hover .seek::-webkit-slider-thumb,.pbar .seek:focus-visible::-webkit-slider-thumb{opacity:1}
+.pl{display:flex;align-items:center;gap:14px;min-width:0}
+.bigrec{position:relative;width:52px;height:52px;flex:none}
+.bigrec .disc{box-shadow:0 6px 16px rgba(0,0,0,.85),inset 0 0 0 1px #3a3a3a;animation-duration:5s}
+.bigrec .disc i{width:38%;height:38%}
+.bigrec .arm{width:3px;height:46%;top:-6%;right:-8%;transform:rotate(-34deg)}
+.bigrec.on .disc{animation-play-state:running}.bigrec.on .arm{transform:rotate(4deg)}
+.pl .ttl{min-width:0;line-height:1.2}
+.pl h1{margin:0;font-size:28px;line-height:1;white-space:nowrap}
+.pl .sub{display:block;color:var(--dim);font-size:12px;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.pc{display:flex;align-items:center;gap:14px}
+.sk{background:none;border:0;color:var(--dim);cursor:pointer;padding:6px;display:grid;place-items:center}
+.sk:hover,.sk:focus-visible{color:var(--ink)}
+.sk svg{width:20px;height:20px;fill:currentColor}
+.splay{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#ecebe7;color:#141210;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.splay:hover,.splay:focus-visible{transform:scale(1.06)}
+.splay svg{width:18px;height:18px;fill:currentColor}
+.pr{display:flex;align-items:center;justify-content:flex-end;gap:16px}
+.pr .tm{font:13px "IM Fell English",serif;color:var(--dim);white-space:nowrap}
+.sdl{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.08em;padding:8px 14px 8px 12px;border:1px solid rgba(236,235,231,.3);border-radius:999px;white-space:nowrap}
+.sdl:hover,.sdl:focus-visible{background:rgba(236,235,231,.08)}
+.sdl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+body.on-song .vinyl{opacity:0;pointer-events:none}
+.pc .tm{display:none;font:12px "IM Fell English",serif;color:var(--dim);white-space:nowrap}
+@media(max-width:760px){.pbar{grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding-top:12px}.pr .tm,.dlt{display:none}.sdl{padding:10px;border-radius:50%}.sdl svg{width:17px;height:17px}.pc .sk{display:none}.pl h1{font-size:24px}.bigrec{width:44px;height:44px}.song-wrap{padding-bottom:84px}.pc .tm{display:block}}
 .ln{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px 0;opacity:.8;transition:opacity .6s,transform .6s}
-.ln .en{display:block;font:clamp(19px,2.2vw,24px)/1.2 "IM Fell English",serif}
+.ln .en{display:block;font:clamp(21px,2.6vw,30px)/1.2 "IM Fell English",serif}
 .ln.ch .en{font-style:italic}
-.ln .ko{display:block;font-size:13px;color:var(--dim);margin-top:1px;letter-spacing:.04em}
+.ln .ko{display:block;font-size:14px;color:var(--dim);margin-top:1px;letter-spacing:.04em}
 .lyr.live .ln{opacity:.3}.lyr.live .ln.past{opacity:.45}.lyr.live .ln.on{opacity:1}
 .ln.on{transform:scale(1.06)}
 .ln.on .en{text-shadow:0 0 18px rgba(255,255,255,.45)}
 .lyr .ln:hover{opacity:1}
 .lgap{height:16px}
 .vtag small.lyric{letter-spacing:.04em;font-style:italic;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:760px){.song-wrap{grid-template-columns:1fr;gap:10px;padding-top:76px;padding-bottom:20px;min-height:0}.song-hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:left}.bigrec{width:96px;margin:0}.bigrec .disc b{font-size:9px}.sinfo h1{font-size:40px}.sinfo .sub{margin-bottom:10px;letter-spacing:.25em}.sinfo .fell.it{display:none}.sdl{margin-top:10px;font-size:13px;padding:6px 12px}.lyr{height:56vh;height:56svh}}
 </style>
 </head>
 <body class="locked">
@@ -660,20 +669,18 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
 <!-- SONG -->
 <section class="view" id="v-song" hidden>
  <div class="wide song-wrap">
-  <div class="song-hero rv">
-   <div class="bigrec" id="bigrec"><span class="disc"><i><b>St. Aubrey's</b></i></span><span class="arm"></span></div>
-   <div class="sinfo">
-    <span class="fell it">The Academy Theme</span>
-    <h1 class="script glow">Velvet Curfew</h1>
-    <span class="sub">세인트 오브리의 노래</span>
-    <div class="sctl">
-     <button class="splay" id="splay" aria-label="노래 재생"><svg viewBox="0 0 20 20" id="spi"><path d="M5 3l12 7-12 7z"/></svg></button>
-     <div class="sbar"><input type="range" id="sseek" min="0" max="247" step="0.1" value="0" aria-label="재생 위치"><div class="tm"><span id="scur">0:00</span><span id="sdur">4:07</span></div></div>
-    </div>
-    <a class="sdl" href="audio/velvet-curfew.mp3" download="Velvet Curfew - St. Aubrey's.mp3"><svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>노래 받기 (mp3)</a>
-   </div>
-  </div>
   <div class="lyr" id="lyr"></div>
+ </div>
+ <div class="pbar">
+  <input class="seek" type="range" id="sseek" min="0" max="247" step="0.1" value="0" aria-label="재생 위치">
+  <div class="pl"><div class="bigrec" id="bigrec"><span class="disc"><i></i></span><span class="arm"></span></div><div class="ttl"><h1 class="script glow">Velvet Curfew</h1><span class="sub">세인트 오브리의 노래</span></div></div>
+  <div class="pc">
+   <button class="sk" id="sback" aria-label="10초 뒤로"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+   <button class="splay" id="splay" aria-label="노래 재생"><svg viewBox="0 0 20 20" id="spi"><path d="M5 3l12 7-12 7z"/></svg></button>
+   <button class="sk" id="sfwd" aria-label="10초 앞으로"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+   <span class="tm"><span class="cur2">0:00</span> / 4:07</span>
+  </div>
+  <div class="pr"><span class="tm"><span id="scur">0:00</span> / <span id="sdur">4:07</span></span><a class="sdl" aria-label="노래 받기" href="audio/velvet-curfew.mp3" download="Velvet Curfew - St. Aubrey's.mp3"><svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg><span class="dlt">노래 받기</span></a></div>
  </div>
 </section>
 
@@ -731,6 +738,18 @@ const speck=(c,seed,t)=>tex(300,`<feTurbulence type='fractalNoise' baseFrequency
 R.setProperty('--film',tex(300,"<feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='5' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='1.6' intercept='-.3'/><feFuncG type='linear' slope='1.6' intercept='-.3'/><feFuncB type='linear' slope='1.6' intercept='-.3'/><feFuncA type='linear' slope='0' intercept='1'/></feComponentTransfer>"));
 R.setProperty('--speck',speck(1,4,'0 0 0 0 0 0 0 0 0 .9'));
 R.setProperty('--speckD',speck(0,11,'0 0 0 0 0 0 0 0 0 .75'));
+/* non-repeating noise drawn once on canvas (no tile seams) */
+const cnv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const d=x.createImageData(w,h);fn(d.data,w,h);x.putImageData(d,0,0);return c;};
+const grainFn=(a)=>{for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=255;a[i+3]=Math.random()*230;}};
+const filmFn=(a)=>{for(let i=0;i<a.length;i+=4){let v=Math.random();v=Math.min(1,Math.max(0,(v-.5)*1.6+.5))*255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255;}};
+const speckFn=(col,dens)=>(a,w,h)=>{const n=Math.round(w*h/dens);for(let k=0;k<n;k++){const px=(Math.random()*w|0),py=(Math.random()*h|0),r=Math.random()<.15?1:0,al=120+Math.random()*135;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=px+dx,Y=py+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const i=(Y*w+X)*4;a[i]=a[i+1]=a[i+2]=col;a[i+3]=Math.max(a[i+3],al*(dx||dy?.45:1));}}};
+const B=1024;
+R.setProperty('--filmB',`url(${cnv(B,B,filmFn).toDataURL('image/jpeg',.7)})`);
+R.setProperty('--speckB',`url(${cnv(B,B,speckFn(255,700)).toDataURL()})`);
+const fixedNoise=()=>{const w=Math.min(2600,Math.max(screen.width||0,innerWidth)),h=Math.min(2600,Math.max(screen.height||0,innerHeight));
+ [['.grain',grainFn],['.film',filmFn],['.dust',speckFn(255,1600)]].forEach(([sel,fn])=>{const el=document.querySelector(sel);if(!el)return;const old=el.querySelector('canvas');if(old&&old.width>=w&&old.height>=h)return;const c=cnv(w,h,fn);c.style.cssText='display:block;width:'+w+'px;height:'+h+'px';el.style.background='none';el.replaceChildren(c);});};
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',fixedNoise);else fixedNoise();
+let nzT;addEventListener('resize',()=>{clearTimeout(nzT);nzT=setTimeout(fixedNoise,400);});
 const torn=top=>{let d=top?'M0 14':'M0 0';for(let x=0;x<=260;x+=6+Math.random()*8){const y=top?Math.random()*9:14-Math.random()*9;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;}d+=top?' L260 5 L260 14 Z':' L260 9 L260 0 Z';return svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='14'><path d='${d}'/></svg>`);};
 R.setProperty('--tornT',torn(1));R.setProperty('--tornB',torn(0));
 
@@ -929,14 +948,14 @@ function lyricTick(){
  if(k!==curL){curL=k;LN.forEach((l,i)=>{l[1].classList.toggle('on',i===k);l[1].classList.toggle('past',k>=0&&i<k);});
   const vs=$('#vst');if(!bgm.paused){if(k>=0){vs.textContent=LN[k][2];vs.classList.add('lyric');}else{vs.textContent='NOW PLAYING';vs.classList.remove('lyric');}}
   if(k>=0&&!$('#v-song').hidden&&Date.now()-userScroll>2500){const el=LN[k][1];lyr.scrollTo({top:el.offsetTop-lyr.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});}}
- if(!seeking){$('#sseek').value=t;}$('#scur').textContent=fmt(t);
+ if(!seeking){$('#sseek').value=t;}const sd=bgm.duration||247;$('#sseek').style.setProperty('--p',(t/sd*100)+'%');$('#scur').textContent=fmt(t);document.querySelector('.cur2').textContent=fmt(t);
 }
 const tickLoop=()=>{lyricTick();if(!bgm.paused)requestAnimationFrame(tickLoop);};
 const syncSong=()=>{const on=!bgm.paused;$('#bigrec').classList.toggle('on',on);$('#splay').setAttribute('aria-label',on?'노래 멈춤':'노래 재생');$('#spi').innerHTML=on?'<path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/>':'<path d="M5 3l12 7-12 7z"/>';lyr.classList.toggle('live',on);if(!on){$('#vst').classList.remove('lyric');$('#vst').textContent='PAUSED';}else{curL=-2;}if(on)requestAnimationFrame(tickLoop);};
 bgm.addEventListener('play',syncSong);bgm.addEventListener('pause',syncSong);bgm.addEventListener('seeked',lyricTick);
 bgm.addEventListener('loadedmetadata',()=>{$('#sseek').max=bgm.duration;$('#sdur').textContent=fmt(bgm.duration);});
-$('#splay').addEventListener('click',()=>mus.click());
-const sk=$('#sseek');sk.addEventListener('input',()=>{seeking=true;$('#scur').textContent=fmt(+sk.value);});sk.addEventListener('change',()=>{bgm.currentTime=+sk.value;seeking=false;lyricTick();});
+$('#splay').addEventListener('click',()=>mus.click());$('#sback').addEventListener('click',()=>{bgm.currentTime=Math.max(0,bgm.currentTime-10);lyricTick();});$('#sfwd').addEventListener('click',()=>{bgm.currentTime=Math.min((bgm.duration||247)-1,bgm.currentTime+10);lyricTick();});
+const sk=$('#sseek');sk.addEventListener('input',()=>{seeking=true;$('#scur').textContent=fmt(+sk.value);sk.style.setProperty('--p',(+sk.value/(bgm.duration||247)*100)+'%');});sk.addEventListener('change',()=>{bgm.currentTime=+sk.value;seeking=false;lyricTick();});
 
 /* ---------- 3D tilt ---------- */
 const fine=matchMedia('(hover:hover)').matches;
@@ -952,7 +971,7 @@ const watch=v=>v.querySelectorAll('.rv,.frame,#parch,.rel').forEach(e=>{if(!e.cl
 const VIEWS=['home','world','candidates','maker','song'];
 function route(){
  const h=location.hash.slice(1)||'home';const isP=P.some(p=>p.k===h);const v=isP?'profile':VIEWS.includes(h)?h:'home';
- document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+ document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.body.classList.toggle('on-song',v==='song');
  const cur=isP?'candidates':v;
  document.querySelectorAll('nav .links a').forEach(a=>{if(a.dataset.v===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  if(isP)renderProfile(h).then(()=>watch($('#v-profile')));else watch($('#v-'+v));
@@ -968,7 +987,7 @@ addEventListener('hashchange',()=>{
 
 /* ---------- gate ---------- */
 const open=()=>{scrollTo(0,0);const g=$('#gate');g.classList.add('open');document.body.classList.add('opening');
- let want=true;try{want=localStorage.getItem('sa-music')!=='0';}catch(e){}if(want)play();
+ play();
  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('inside');g.classList.add('gone');inside=true;$('#curtain').classList.add('ready');},1700);setTimeout(()=>g.remove(),2700);};
 $('#enter').addEventListener('click',open);
 
