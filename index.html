@@ -432,6 +432,42 @@ footer{text-align:center;padding:60px 0 40px;font:15px "IM Fell English",serif;l
 footer .script{font-size:clamp(50px,8vw,80px);letter-spacing:0;color:var(--ink);display:block}
 footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;color:var(--dim);margin:6px 0 30px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.frame img{clip-path:none;transform:none}.rv{opacity:1;transform:none}.rel line{stroke-dashoffset:0}}
+
+/* ---------- song ---------- */
+.song-hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(36px,6vw,80px);align-items:center;max-width:900px;margin:0 auto;padding-top:clamp(110px,14vw,160px)}
+.bigrec{position:relative;width:clamp(220px,28vw,320px);aspect-ratio:1}
+.bigrec .disc{box-shadow:0 30px 60px rgba(0,0,0,.85),inset 0 0 0 1px #3a3a3a;animation-duration:5s}
+.bigrec .disc i{width:36%;height:36%;display:grid;place-items:center}
+.bigrec .disc i::before{position:absolute;inset:0;margin:auto;width:36%;height:36%}
+.bigrec .disc b{position:relative;z-index:1;font:400 clamp(15px,1.9vw,21px) "Rouge Script",cursive;color:#f3dede;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.bigrec .arm{width:4px;height:40%;top:2%;right:-2%;transform:rotate(-34deg)}
+.bigrec.on .disc{animation-play-state:running}.bigrec.on .arm{transform:rotate(4deg)}
+.sinfo .fell.it{font-style:italic;color:var(--dim);letter-spacing:.2em}
+.sinfo h1{margin:4px 0 0;font-size:clamp(58px,9vw,96px)}
+.sinfo .sub{display:block;color:var(--dim);letter-spacing:.4em;font-size:14px;margin:6px 0 26px}
+.sctl{display:flex;align-items:center;gap:16px}
+.splay{flex:none;width:58px;height:58px;border-radius:50%;border:1px solid rgba(236,235,231,.5);background:rgba(236,235,231,.06);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.splay:hover,.splay:focus-visible{background:rgba(236,235,231,.16)}
+.splay svg{width:20px;height:20px;fill:currentColor}
+.sbar{flex:1;min-width:0}
+.sbar input{width:100%;accent-color:#d9d6cf;margin:0}
+.sbar .tm{display:flex;justify-content:space-between;font:14px "IM Fell English",serif;color:var(--dim);margin-top:2px}
+.sdl{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.15em;padding:10px 20px 10px 18px;border:1px solid rgba(236,235,231,.35);outline:1px solid rgba(236,235,231,.12);outline-offset:-5px}
+.sdl:hover,.sdl:focus-visible{background:rgba(236,235,231,.08)}
+.sdl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lyr{max-width:680px;margin:0 auto;padding:clamp(50px,8vw,90px) 0 26vh;text-align:center}
+.lyr .orn{display:block;color:var(--dim);letter-spacing:.6em;margin-bottom:34px;font-size:14px}
+.ln{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:9px 0;opacity:.85;transition:opacity .6s,transform .6s}
+.ln .en{display:block;font:clamp(23px,3.4vw,31px)/1.25 "IM Fell English",serif}
+.ln.ch .en{font-style:italic}
+.ln .ko{display:block;font-size:15px;color:var(--dim);margin-top:5px;letter-spacing:.04em}
+.lyr.live .ln{opacity:.32}.lyr.live .ln.past{opacity:.5}.lyr.live .ln.on{opacity:1}
+.ln.on{opacity:1;transform:scale(1.05)}
+.ln.on .en{text-shadow:0 0 18px rgba(255,255,255,.45)}
+.lyr .ln:hover{opacity:1}
+.lgap{height:38px}
+.vtag small.lyric{letter-spacing:.04em;font-style:italic;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.song-hero{grid-template-columns:1fr;justify-items:center;text-align:center}.sctl{justify-content:center}.sinfo{width:100%}}
 </style>
 </head>
 <body class="locked">
@@ -455,7 +491,7 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
 
 <nav aria-label="사이트 메뉴">
  <a class="brand" href="#home">St. Aubrey's</a>
- <div class="links"><a href="#home" data-v="home">프롤로그</a><a href="#world" data-v="world">세계관</a><a href="#candidates" data-v="candidates">후보생</a><a href="#maker" data-v="maker">카드 만들기</a></div>
+ <div class="links"><a href="#home" data-v="home">프롤로그</a><a href="#world" data-v="world">세계관</a><a href="#candidates" data-v="candidates">후보생</a><a href="#maker" data-v="maker">카드 만들기</a><a href="#song" data-v="song">노래</a></div>
 </nav>
 
 <main>
@@ -616,6 +652,28 @@ footer span{display:block;letter-spacing:.4em;font:15px "Noto Serif KR",serif;co
   <ul class="rlist" id="rlist2"></ul>
  </div>
  <footer><span class="script glow">and so, it begins</span><span>이야기는 이제 시작된다</span>ST. AUBREY'S ACADEMY — YORKSHIRE</footer>
+</section>
+
+
+<!-- SONG -->
+<section class="view" id="v-song" hidden>
+ <div class="wide">
+  <div class="song-hero rv">
+   <div class="bigrec" id="bigrec"><span class="disc"><i><b>St. Aubrey's</b></i></span><span class="arm"></span></div>
+   <div class="sinfo">
+    <span class="fell it">The Academy Theme</span>
+    <h1 class="script glow">Velvet Curfew</h1>
+    <span class="sub">세인트 오브리의 노래</span>
+    <div class="sctl">
+     <button class="splay" id="splay" aria-label="노래 재생"><svg viewBox="0 0 20 20" id="spi"><path d="M5 3l12 7-12 7z"/></svg></button>
+     <div class="sbar"><input type="range" id="sseek" min="0" max="247" step="0.1" value="0" aria-label="재생 위치"><div class="tm"><span id="scur">0:00</span><span id="sdur">4:07</span></div></div>
+    </div>
+    <a class="sdl" href="audio/velvet-curfew.mp3" download="Velvet Curfew - St. Aubrey's.mp3"><svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>노래 받기 (mp3)</a>
+   </div>
+  </div>
+  <div class="lyr" id="lyr"><span class="orn">⸻ LYRICS ⸻</span></div>
+ </div>
+ <footer><span class="script glow">Leave me a light</span><span>불 하나 켜 둬</span>ST. AUBREY'S ACADEMY — YORKSHIRE</footer>
 </section>
 
 <!-- PROFILE -->
@@ -851,10 +909,33 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove(
 
 /* ---------- music ---------- */
 const bgm=$('#bgm'),mus=$('#mus');let fadeT;
-const setMus=on=>{mus.classList.toggle('on',on);$('#vst').textContent=on?'NOW PLAYING':'PAUSED';mus.setAttribute('aria-pressed',on);mus.setAttribute('aria-label',on?'배경 음악 끄기':'배경 음악 켜기');try{localStorage.setItem('sa-music',on?'1':'0');}catch(e){}};
+const setMus=on=>{if(on)curL=-2;mus.classList.toggle('on',on);$('#vst').textContent=on?'NOW PLAYING':'PAUSED';mus.setAttribute('aria-pressed',on);mus.setAttribute('aria-label',on?'배경 음악 끄기':'배경 음악 켜기');try{localStorage.setItem('sa-music',on?'1':'0');}catch(e){}};
 const fade=(to,ms,after)=>{clearInterval(fadeT);const from=bgm.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);bgm.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);after&&after();}},40);};
 const play=()=>{bgm.volume=0;bgm.play().then(()=>{setMus(true);fade(.5,2500);}).catch(()=>setMus(false));};
 mus.addEventListener('click',()=>{if(bgm.paused)play();else{setMus(false);fade(0,600,()=>bgm.pause());}});
+
+
+/* ---------- song lyrics ---------- */
+const LY=[[20.46, "Rain on the stone steps", "돌계단 위로 비가 내리고", 0], [24.4, "Mud on my shoes", "내 구두엔 진흙", 0], [26.84, "You read the house rules", "너는 기숙관 규칙을 읽고", 0], [29.96, "I watch your mouth move", "나는 네 입술만 봐", 0], 0, [34.06, "Names in the oak doors", "참나무 문에 새긴 이름들", 0], [37.2, "Gold on the frames", "액자마다 두른 금박", 0], [40.06, "You have your father's", "너는 아버지의 이름을", 0], [43.12, "I have my own name", "나는 내 이름을 가졌지", 0], 0, [45.16, "You move your coat", "네가 코트를 치우고", 0], [47.34, "I take the chair", "나는 그 의자에 앉아", 0], [48.88, "Nobody speaks", "아무도 말이 없는데", 0], [51.26, "But everybody stares", "모두가 쳐다봐", 0], 0, [58.06, "Oh, what a night", "아, 무너지기", 1], [59.68, "To come undone", "딱 좋은 밤이야", 1], [61.72, "Under the eyes", "보는 눈이", 1], [63.06, "Of everyone", "이렇게 많은데", 1], 0, [64.9, "Leave me a light", "불 하나 켜 둬", 1], [66.16, "Across the hall", "복도 건너편에", 1], [67.86, "You say goodnight", "너는 잘 자라고 해", 1], [69.36, "Like that's all", "그게 다인 것처럼", 1], 0, [75.54, "Like that's all", "그게 다인 것처럼", 1], 0, [87.28, "Tea in the kitchen", "부엌에서 마시는 차", 0], [91.54, "Quarter to two", "새벽 한 시 사십오 분", 0], [94.24, "You blame the weather", "너는 날씨 탓을 하고", 0], [97.68, "I let you", "나는 그냥 둬", 0], 0, [100.9, "Wind at the window", "창문을 두드리는 바람", 0], [102.2, "Your sleeves rolled high", "높이 걷어 올린 네 소매", 0], [107.12, "Nothing improper", "흠잡을 데 하나 없는데", 0], [108.36, "So why the tie?", "그럼 넥타이는 왜?", 0], 0, [112.9, "A turn of the key", "열쇠 돌아가는 소리", 0], [114.48, "A pause on the stair", "계단에서 멈춘 발걸음", 0], [115.88, "You walk away", "너는 걸어가다가", 0], [117.18, "Then check I'm there", "내가 있나 돌아봐", 0], 0, [125.5, "Oh, what a night", "아, 무너지기", 1], [126.74, "To come undone", "딱 좋은 밤이야", 1], [128.66, "Under the eyes", "보는 눈이", 1], [130.02, "Of everyone", "이렇게 많은데", 1], 0, [131.96, "Leave me a light", "불 하나 켜 둬", 1], [133.18, "Across the hall", "복도 건너편에", 1], [135.16, "You say goodnight", "너는 잘 자라고 해", 1], [136.36, "Like that's all", "그게 다인 것처럼", 1], 0, [141.82, "Like that's all", "그게 다인 것처럼", 1], 0, [166.06, "Come morning", "아침이 오면", 0], [168.7, "The silver comes out", "은식기가 나오고", 0], [173.68, "You sit straight", "너는 꼿꼿이 앉아", 0], [175.12, "And pass it down", "접시를 건네", 0], 0, [180.2, "But under the table", "그런데 식탁 아래서", 0], [181.86, "Your heel keeps time", "네 구두 굽이 박자를 맞춰", 0], [185.48, "To a tune I was humming", "내가 흥얼거리던 노래에", 0], [188.5, "On the stairs last night", "어젯밤 계단에서", 0], 0, [193.02, "Oh, what a night", "아, 무너지기", 1], [194.5, "To come undone", "딱 좋은 밤이야", 1], [196.64, "Under the eyes", "보는 눈이", 1], [197.92, "Of everyone", "이렇게 많은데", 1], 0, [199.9, "Leave me a light", "불 하나 켜 둬", 1], [201.12, "Across the hall", "복도 건너편에", 1], [202.8, "You say goodnight", "너는 잘 자라고 해", 1], [204.46, "Like that's all", "그게 다인 것처럼", 1], 0, [206.06, "Leave me a light", "불 하나 켜 둬", 1], [207.68, "Let morning wait", "아침은 기다리게 해", 1], [210.06, "You've said goodnight", "잘 자라고 했잖아", 1], [211.22, "It's getting late", "밤이 깊어 가", 1], 0, [222.44, "Rain on the stone steps", "돌계단 위로 비가 내리고", 0], [228.56, "Your coat on my chair", "내 의자엔 네 코트", 0], 0];
+const lyr=$('#lyr'),LN=[];
+LY.forEach(l=>{if(!l){lyr.insertAdjacentHTML('beforeend','<div class="lgap"></div>');return;}const b=document.createElement('button');b.className='ln'+(l[3]?' ch':'');b.innerHTML=`<span class="en">${l[1]}</span><span class="ko">${l[2]}</span>`;b.addEventListener('click',()=>{bgm.currentTime=Math.max(0,l[0]-.2);if(bgm.paused)play();});lyr.appendChild(b);LN.push([l[0],b,l[1]]);});
+const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+let curL=-1,userScroll=0,seeking=false;
+addEventListener('wheel',()=>userScroll=Date.now(),{passive:true});addEventListener('touchmove',()=>userScroll=Date.now(),{passive:true});
+function lyricTick(){
+ const t=bgm.currentTime;let k=-1;for(let i=0;i<LN.length;i++){if(t>=LN[i][0]-.25)k=i;else break;}
+ if(k>=0&&t>LN[k][0]+9&&(k===LN.length-1||LN[k+1][0]-LN[k][0]>12))k=-1;
+ if(k!==curL){curL=k;LN.forEach((l,i)=>{l[1].classList.toggle('on',i===k);l[1].classList.toggle('past',k>=0&&i<k);});
+  const vs=$('#vst');if(!bgm.paused){if(k>=0){vs.textContent=LN[k][2];vs.classList.add('lyric');}else{vs.textContent='NOW PLAYING';vs.classList.remove('lyric');}}
+  if(k>=0&&!$('#v-song').hidden&&Date.now()-userScroll>3000)LN[k][1].scrollIntoView({block:'center',behavior:'smooth'});}
+ if(!seeking){$('#sseek').value=t;}$('#scur').textContent=fmt(t);
+}
+const tickLoop=()=>{lyricTick();if(!bgm.paused)requestAnimationFrame(tickLoop);};
+const syncSong=()=>{const on=!bgm.paused;$('#bigrec').classList.toggle('on',on);$('#splay').setAttribute('aria-label',on?'노래 멈춤':'노래 재생');$('#spi').innerHTML=on?'<path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/>':'<path d="M5 3l12 7-12 7z"/>';lyr.classList.toggle('live',on);if(!on){$('#vst').classList.remove('lyric');$('#vst').textContent='PAUSED';}else{curL=-2;}if(on)requestAnimationFrame(tickLoop);};
+bgm.addEventListener('play',syncSong);bgm.addEventListener('pause',syncSong);bgm.addEventListener('seeked',lyricTick);
+bgm.addEventListener('loadedmetadata',()=>{$('#sseek').max=bgm.duration;$('#sdur').textContent=fmt(bgm.duration);});
+$('#splay').addEventListener('click',()=>mus.click());
+const sk=$('#sseek');sk.addEventListener('input',()=>{seeking=true;$('#scur').textContent=fmt(+sk.value);});sk.addEventListener('change',()=>{bgm.currentTime=+sk.value;seeking=false;lyricTick();});
 
 /* ---------- 3D tilt ---------- */
 const fine=matchMedia('(hover:hover)').matches;
@@ -867,7 +948,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const watch=v=>v.querySelectorAll('.rv,.frame,#parch,.rel').forEach(e=>{if(!e.classList.contains('in'))io.observe(e);});
 
 /* ---------- routing ---------- */
-const VIEWS=['home','world','candidates','maker'];
+const VIEWS=['home','world','candidates','maker','song'];
 function route(){
  const h=location.hash.slice(1)||'home';const isP=P.some(p=>p.k===h);const v=isP?'profile':VIEWS.includes(h)?h:'home';
  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
